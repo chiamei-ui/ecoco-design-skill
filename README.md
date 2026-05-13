@@ -16,7 +16,7 @@ ecoco 品牌設計系統，專為 AI coding agent 設計。
 your-project/
 ├── ecoco-design/        ← 放在這裡
 │   ├── SKILL.md
-│   ├── ECOCO_DESIGN.md
+│   ├── assets/
 │   └── references/
 ├── src/
 └── package.json
@@ -37,10 +37,12 @@ your-project/
 ```
 your-project/
 ├── SKILL.md
-├── references/
-│   ├── brand-core.md
-│   ├── components.md
-│   └── surfaces/web.md
+├── assets/
+│   └── catalog.md
+└── references/
+    ├── brand-core.md
+    ├── components.md
+    └── surfaces/web.md
 ```
 
 ---
@@ -100,7 +102,9 @@ Surface: Email
 ```
 ecoco-design/
 ├── SKILL.md                     ← 主入口，永遠先載入這個
-├── ECOCO_DESIGN.md              ← Web UI 快速參考（舊版）
+├── ECOCO_DESIGN.md              ← Web UI 快速參考（v1.0 舊版）
+├── assets/
+│   └── catalog.md               ← Logo 版本、輔助圖形、IP 角色選用指南
 └── references/
     ├── brand-core.md            ← 品牌 token（顏色、字型、間距）
     ├── components.md            ← 元件規則（按鈕、卡片、badge 等）
@@ -118,6 +122,7 @@ ecoco-design/
 1. 所有工作都從 `SKILL.md` 開始
 2. 根據你的媒材，載入對應的 `surfaces/` 檔案
 3. 根據你的系統，查看 `system-variants.md` 設定識別色
+4. 需要 logo 或 IP 角色時，查閱 `assets/catalog.md`
 
 ---
 
@@ -150,7 +155,7 @@ ecoco-design/
 
 ## 版本
 
-目前版本：**v2.0**（多 surface 架構）
+目前版本：**v2.0**（多 surface 架構 + 品牌素材 catalog）
 前版：ECOCO_DESIGN.md（v1.0，僅 Web UI）
 
 ---
