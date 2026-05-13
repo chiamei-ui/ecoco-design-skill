@@ -49,6 +49,13 @@ Cyan:       #0076A9   → 深色背景上的連結
 
 ---
 
+## Assets（品牌素材）
+
+所有 logo、輔助圖形、IP 角色的視覺描述與使用規則，載入：
+- `assets/catalog.md` → logo 版本選擇、graphics 說明、IP 角色介紹與選用指南
+
+---
+
 ## Surface Quick-Start（依你要建立的 surface 選擇對應 reference）
 
 | 你要建立的東西 | 載入的 Reference |
@@ -63,6 +70,7 @@ Cyan:       #0076A9   → 深色背景上的連結
 - `references/brand-core.md` → 完整 token 定義
 - `references/components.md` → 元件樣式規則
 - `references/system-variants.md` → 如何讓不同系統有各自識別
+- `assets/catalog.md` → 需要使用 logo、圖形素材或 IP 角色時
 
 ---
 
