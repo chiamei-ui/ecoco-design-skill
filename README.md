@@ -114,6 +114,7 @@ ecoco-design/
         ├── web.md               ← 網站 / Web App / 後台
         ├── deck.md              ← 簡報
         ├── marketing.md         ← 行銷素材
+        ├── platform-sizes.md    ← ECOCO 各平台圖片尺寸（回收機、App、FB）
         ├── email.md             ← 電子報
         └── document.md         ← 技術文件 / 白皮書
 ```

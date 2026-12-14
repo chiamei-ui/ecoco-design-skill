@@ -16,6 +16,8 @@
 
 ## 常用尺寸規格
 
+> ECOCO 自有渠道（回收機螢幕、App 彈窗／輪播／浮球、FB 活動貼文）的尺寸見 `platform-sizes.md`，以該表為準。
+
 ### Social Media
 ```
 Instagram 方形:    1080×1080px

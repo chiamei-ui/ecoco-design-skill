@@ -63,6 +63,7 @@ Cyan:       #0076A9   → 深色背景上的連結
 | 網站 / Web App / 後台系統 | `references/surfaces/web.md` |
 | 簡報 / Slide Deck | `references/surfaces/deck.md` |
 | 行銷素材 / Social Post / Banner | `references/surfaces/marketing.md` |
+| 回收機螢幕 / App 版位 / FB 活動圖的尺寸 | `references/surfaces/platform-sizes.md` |
 | 電子報 / Email | `references/surfaces/email.md` |
 | 文件 / 技術規格 / Report | `references/surfaces/document.md` |
 
