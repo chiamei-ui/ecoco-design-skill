@@ -1,3 +1,8 @@
+---
+name: ecoco-design
+description: ECOCO 品牌設計規範（品牌色、字型、元件、Logo 與 IP 角色素材、各平台圖片尺寸）。製作 ECOCO 品牌的網頁、簡報、行銷圖卡、社群貼文、回收機螢幕廣告、App 彈窗／輪播／浮球、電子報或文件時使用；查詢 ECOCO 各平台圖片尺寸時也使用。觸發詞：ECOCO 設計、品牌規範、品牌色、圖卡、Banner、活動圖、回收機廣告、App 彈窗、尺寸規格。
+---
+
 # ECOCO Design Skill
 
 > This file is the **single entry point** for AI agents building any ecoco-branded surface.
