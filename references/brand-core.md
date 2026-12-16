@@ -59,6 +59,8 @@ font-family: "Noto Sans TC", "system-ui", sans-serif;
 
 ### Weight Hierarchy（字重階層）
 
+> 下表適用行銷頁、Hero、簡報。後台 / 工具畫面改用 `taste.md` 第 4 節（600 為主、900 一頁最多一兩處）。
+
 | 用途 | Class | Weight |
 |---|---|---|
 | 主標題、Hero、按鈕 CTA、卡片標題 | `font-black` | 900 |
@@ -84,7 +86,7 @@ Badge text:    text-[10px] / text-[13px] + font-bold + uppercase
 - 標題不加標點符號結尾
 - 英文/數字混排：英文用 `uppercase + tracking-wide` 增強辨識
 - 中英混排標題：中文在前，英文縮寫用括號 `(ALL)` 標注
-- 微標籤（10px）必須加 `uppercase + tracking-widest`
+- 英文微標籤（10px）加 `uppercase + tracking-widest`；中文標籤不加（見 `taste.md` 第 4 節）
 
 ---
 
@@ -143,6 +145,10 @@ Floating button: z-30
 - **禁止讓橘色與藍色在同一個元件上競爭注意力**
 - 頁面背景永遠是 `#F7F9FC`，不是純白
 - 全黑背景 `#000000` 只用於 Hero 區塊
+- **面積預算**：後台 / 工具畫面中性色 ≥ 90%，品牌深色（藍、青）≤ 5%，橘 ≤ 3%。
+  `#060E9F` 不可作為側欄、header、頁面背景、實心 active 大色塊。
+  介面需要深色區塊時用中性深色 `#1A1A1A` / `#14161F`。詳見 `taste.md`
+- 深色或彩色底上的 logo 一律用 `assets/logo/white/` 純白版
 
 ---
 

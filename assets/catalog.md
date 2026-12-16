@@ -10,8 +10,24 @@
 ### 使用原則
 - 不可更改顏色、比例、旋轉
 - logo 周圍留白 ≥ logo 高度的 25%
-- 深色背景用白色版（目前未提供，需另外製作）
 - 禁止加陰影、漸層、遮罩效果
+
+### 深色 / 彩色底：一律用純白版
+- 深色底、品牌藍底、橘底、深色照片 → `logo/white/` 資料夾的純白版
+- ❌ 禁止「深色底 + 白色方塊 / 圓角底板 + 彩色 logo」
+- ❌ 禁止彩色 logo 直接放在藍底或橘底
+- ❌ 禁止用 CSS `filter: invert()` / `brightness(0) invert(1)` 轉白：icon「e」的眼睛會被填滿消失
+
+| 彩色原版 | 純白版 |
+|---|---|
+| `logo/main-logo.svg` | `logo/white/main-logo-white.svg` |
+| `logo/logo (1).svg` | `logo/white/logo (1)-white.svg` |
+| `logo/logo (2).svg` | `logo/white/logo (2)-white.svg` |
+| `logo/logo (3).svg` | `logo/white/logo (3)-white.svg` |
+| `logo/logo (4).svg` | `logo/white/logo (4)-white.svg` |
+| `logo/logo (5).svg` | `logo/white/logo (5)-white.svg` |
+
+白色版的「e」眼睛是**挖空**（透出背景色），不是白色或藍色填色。
 
 ---
 

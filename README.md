@@ -104,8 +104,10 @@ ecoco-design/
 ├── SKILL.md                     ← 主入口，永遠先載入這個
 ├── ECOCO_DESIGN.md              ← Web UI 快速參考（v1.0 舊版）
 ├── assets/
-│   └── catalog.md               ← Logo 版本、輔助圖形、IP 角色選用指南
+│   ├── catalog.md               ← Logo 版本、輔助圖形、IP 角色選用指南
+│   └── logo/white/              ← 深色 / 彩色底專用純白 logo
 └── references/
+    ├── taste.md                 ← 品味規則：色彩面積、導覽寫法、Logo 規則、AI 味清單（必讀）
     ├── brand-core.md            ← 品牌 token（顏色、字型、間距）
     ├── components.md            ← 元件規則（按鈕、卡片、badge 等）
     ├── system-variants.md       ← 不同系統如何差異化視覺識別
@@ -129,7 +131,8 @@ ecoco-design/
 
 ## System Variants 速查
 
-不同 ecoco 系統有不同的視覺識別，但都屬於同一個品牌：
+不同 ecoco 系統有不同的視覺識別，但都屬於同一個品牌。
+「主色」是點綴重點用的顏色，**不是鋪滿側欄或背景的顏色**（見 `references/taste.md`）：
 
 | 系統 | 主色 | 次色 | 適合場景 |
 |---|---|---|---|
@@ -156,7 +159,8 @@ ecoco-design/
 
 ## 版本
 
-目前版本：**v2.0**（多 surface 架構 + 品牌素材 catalog）
+目前版本：**v2.1**（新增品味規則 taste.md、純白 logo）
+v2.0：多 surface 架構 + 品牌素材 catalog
 前版：ECOCO_DESIGN.md（v1.0，僅 Web UI）
 
 ---

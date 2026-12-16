@@ -138,7 +138,7 @@ CTA 按鈕:   background-color: #FF5000; color: #FFFFFF
 
 ### 歡迎信（Welcome）
 ```
-Header: 黑底 logo
+Header: 黑底 + 白色版 logo（assets/logo/white/，以 PNG 輸出；不加白色底板）
 Hero: 品牌圖（600px 寬）
 內容: 歡迎標題 + 2–3 段介紹 + 主 CTA
 Footer: 說明信件原因 + 退訂
@@ -153,7 +153,7 @@ Header: 白底 logo + 橘色細線分隔
 
 ### 電子報（Newsletter）
 ```
-Header: 黑底 logo + 期數
+Header: 黑底 + 白色版 logo + 期數
 Section 1: 主推內容（圖 + 標題 + 說明）
 Section 2: 次推內容列表（3–4 項）
 Section 3: 活動 / CTA 區塊（橘色底）

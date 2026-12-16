@@ -138,7 +138,7 @@ font-black, opacity 5–10%, 顏色同主色
 
 ```
 白底 / 淺色背景: ecoco 標準 logo（彩色）
-深色 / 橘色背景: ecoco logo 白色版
+深色 / 橘色背景: ecoco logo 白色版（assets/logo/white/），禁止加白色底板
 最小尺寸:       數位 80px 寬；印刷 20mm 寬
 隔離區:         logo 四周留 logo 高度 × 0.5 的空白
 ```

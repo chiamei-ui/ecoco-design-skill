@@ -8,7 +8,8 @@
 
 ```
 實作工具: React + Tailwind CSS
-字型載入: Google Fonts — Noto Sans TC (weights: 500, 700, 900)
+字型載入: Google Fonts — Noto Sans TC (weights: 400, 500, 600, 700, 900)
+Icon:     React 專案用 lucide-react；單檔 HTML 用 lucide 的 inline SVG（stroke-width 1.75）
 頁面背景: bg-[#F7F9FC]
 ```
 
@@ -36,7 +37,7 @@ xl:  1280px → 卡片 4 欄
 ```html
 <html lang="zh-Hant">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body class="bg-[#F7F9FC] font-['Noto_Sans_TC',system-ui,sans-serif] text-[#1A1A1A]">
   <!-- Header -->
@@ -56,14 +57,15 @@ xl:  1280px → 卡片 4 欄
 ```
 結構: Header → Search Bar（橘框）→ Filter Bar → Card Grid
 Grid: grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4
-Search: border-[4px] border-[#FF5000] rounded-[40px]
+Search: border-[4px] border-[#FF5000] rounded-[40px]（此頁唯一橘色重點，其他 CTA 不用橘）
 ```
 
 ### Dashboard 頁
 ```
 結構: Header → Sidebar（左）→ Main Content（右）
-Sidebar 寬度: w-64（固定），無 overlay
-數字指標: text-3xl font-black text-[#1A1A1A]
+Sidebar 寬度: w-60（固定），無 overlay；有 icon rail 時 rail 為 w-16
+Sidebar 樣式: 見 components.md「Navigation Sidebar」——白底細邊框，禁止整條品牌藍
+數字指標: text-3xl font-bold text-[#1A1A1A]（只有異常 / 需行動的數字才上色）
 圖表輔色: #8EB9C9（Analytics variant 時用 #060E9F 主導）
 ```
 
@@ -116,4 +118,6 @@ module.exports = {
 
 - 不要在 Web App 中使用 `max-w-[60ch]` 限制內容欄寬（這是 document 規則，不適用 web app）
 - 不要省略 `sticky top-0` 在 header（使用者在滾動時需要固定導覽）
-- 不要在 Dashboard 的數字用 `font-medium`，一律 `font-black` 才有力道
+- 不要在 Dashboard 的數字用 `font-medium`，用 `font-bold` 以上才有力道
+- 不要把品牌藍鋪滿側欄、icon rail、header；不要讓列表標題整片藍色（見 `taste.md`）
+- 做完先截圖、瞇眼看一次：第一眼若是一大片品牌色，就回頭降面積

@@ -11,15 +11,15 @@
 bg-[#FF5000] text-white font-bold rounded-full
 px-5 py-2（small）| py-3.5 px-4（full-width）
 shadow-[0_4px_16px_rgba(255,80,0,0.3)]
-hover:bg-[#E64800] hover:scale-105 transition-all
+hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
 ```
 **使用限制：每個畫面只能有一個 Primary CTA。**
 
 ### Secondary CTA（藍色）
 ```
 bg-[#060E9F] text-white font-bold rounded-full
-shadow-lg transition-all hover:-translate-y-0.5
-hover:bg-[#FF5000]（hover 時切換為橘色）
+shadow-sm transition-colors
+hover:bg-[#050B7F]（hover 加深同色，不切換成橘色）
 ```
 
 ### Ghost / Utility Button
@@ -43,7 +43,8 @@ bg-red-600 hover:bg-red-700 text-white rounded-full
 ## Input / Search Bar
 
 ```
-外框: border-[4px] border-[#FF5000]
+外框: border-[4px] border-[#FF5000]（僅 Resource Hub 首頁的主搜尋框；它就是該頁唯一的橘色重點）
+      其他系統 / 後台 header 搜尋框：bg-[#F7F9FC] border border-[#E5E7EB] rounded-full，focus 時 border-[#060E9F]
 形狀: rounded-[40px]（collapsed）→ rounded-[24px]（expanded）
 背景: bg-white shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]
 內距: px-6 py-3 md:py-4
@@ -60,7 +61,7 @@ placeholder: text-[#9CA3AF]
 圓角: rounded-2xl 或 rounded-xl
 邊框: border border-[#E5E7EB]
 陰影: shadow-sm
-hover: shadow-md + scale-105 transition-all duration-200
+hover: shadow-md + -translate-y-0.5 transition-all duration-200（不用 scale，會讓文字糊、列表抖動）
 ```
 
 **Card Header（有圖）:**
@@ -79,6 +80,8 @@ p-5 space-y-2
 ---
 
 ## Badges / Tags
+
+> 下列 `uppercase tracking-widest` 只對英文有效；標籤是中文時去掉這兩個 class。
 
 ```
 Category badge:  bg-[#F0F3F7] text-[#060E9F] rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest
@@ -101,7 +104,7 @@ sticky top-0 z-50 h-16
 **Logo 區：**
 ```
 Logo image + border-l-2 border-[#E5E7EB] pl-3 ml-3
-系統名稱: text-xl font-black tracking-tighter uppercase
+系統名稱: text-base font-bold text-[#1A1A1A]（英文名稱才可加 uppercase）
 ```
 
 **Nav items:**
@@ -113,7 +116,25 @@ Active: text-[#1A1A1A] bg-[#F0F3F7]
 
 ---
 
-## Sidebar / Panel
+## Navigation Sidebar（後台左側導覽）
+
+```
+容器:     bg-white border-r border-[#E5E7EB]（或 bg-[#F7F9FC]）——不用品牌藍
+寬度:     w-60（含文字）| w-16（icon rail）
+項目:     flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[#4B5563]
+Hover:    hover:bg-[#F0F3F7] hover:text-[#1A1A1A]
+Active:   bg-[#F0F3F7] text-[#1A1A1A] font-semibold
+          + 左側 3px 色條（relative + before:absolute before:left-0 before:inset-y-1.5
+            before:w-[3px] before:rounded-full before:bg-[#060E9F]）
+Icon:     w-5 h-5 text-[#6B7280]；active 時 text-[#060E9F]
+（橘色不用在導覽，保留給全頁唯一主 CTA；Education 系統把藍換成 #0076A9）
+分組標題: text-xs font-medium text-[#9CA3AF] px-3 mt-6 mb-1
+Logo:     淺色側欄用彩色 logo；深色側欄（bg-[#1A1A1A]）用 assets/logo/white/ 白色版
+```
+
+---
+
+## Sidebar / Panel（右側滑出面板）
 
 ```
 位置: fixed right-0 inset-y-0
@@ -149,6 +170,22 @@ px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between
 h1: text-5xl md:text-6xl font-black tracking-tight text-white
 副標: text-lg md:text-xl font-medium text-white/80
 CTA: bg-[#FF5000] text-white font-bold rounded-full（標準 Primary CTA）
+```
+
+---
+
+## List Row（工單 / 訊息 / 紀錄列表）
+
+```
+列:       flex gap-3 px-5 py-4 border-b border-[#F0F3F7] hover:bg-[#F7F9FC] transition-colors
+標題:     text-[15px] font-semibold text-[#1A1A1A] truncate（不用藍色）
+摘要:     text-sm text-[#4B5563] truncate
+Meta:     text-xs text-[#9CA3AF]（時間、編號）
+狀態:     inline-flex rounded-md px-1.5 py-0.5 text-xs font-medium
+          新建 bg-[#FFCE00]/20 text-[#8A6D00] | 處理中 bg-[#060E9F]/5 text-[#060E9F]
+          等待 bg-[#F0F3F7] text-[#4B5563]   | 完成 bg-green-50 text-green-700
+          錯誤 / 逾期 bg-red-50 text-red-700
+（成功、錯誤屬語意色，可用 Tailwind green / red；狀態 badge 不使用橘色）
 ```
 
 ---

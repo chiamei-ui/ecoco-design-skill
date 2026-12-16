@@ -39,13 +39,22 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 ### 5. Structural Depth, Not Decoration
 層次感用陰影、留白、色塊分隔建立，不用裝飾線條或多餘圖形。
 
+### 6. Neutral First（中性色撐場面，品牌色當重點）
+後台 / 工具畫面 **≥ 90% 面積是中性色**（白、`#F7F9FC`、灰階），品牌色只點在重點上。
+品牌藍 `#060E9F` **禁止大面積**：不可用於整條側欄、header、頁面背景、實心 active 大色塊、整片藍色列表標題。
+→ 面積預算、導覽寫法、AI 味清單詳見 `references/taste.md`（**所有 UI 工作必讀**）
+
+### 7. White Logo on Dark
+深色底、藍底、橘底、深色照片上 **一律用純白版 logo**（`assets/logo/white/`）。
+禁止「深色底 + 白色方塊底板 + 彩色 logo」，也禁止用 CSS filter 把 logo 轉白。
+
 ---
 
 ## Brand Color Constants（品牌色——不可更動）
 
 ```
 Orange:     #FF5000   → 主要 CTA（每頁僅一個）
-Blue:       #060E9F   → 次要 CTA、info badge
+Blue:       #060E9F   → 次要 CTA、info badge、細指示條（禁止大面積）
 Yellow:     #FFCE00   → 輔助標記（folder、highlight）
 Light Blue: #8EB9C9   → 圖表、說明性區塊
 Beige:      #FAE0B8   → 暖色說明區塊背景
@@ -73,6 +82,7 @@ Cyan:       #0076A9   → 深色背景上的連結
 | 文件 / 技術規格 / Report | `references/surfaces/document.md` |
 
 **Always load after this file:**
+- `references/taste.md` → 品味規則：色彩面積、導覽寫法、Logo 深色底規則（與其他檔衝突時以此為準）
 - `references/brand-core.md` → 完整 token 定義
 - `references/components.md` → 元件樣式規則
 - `references/system-variants.md` → 如何讓不同系統有各自識別
@@ -90,6 +100,7 @@ Cyan:       #0076A9   → 深色背景上的連結
 3. 套用 brand tokens（colors、type、spacing）
 4. 建構元件，依 `references/components.md` 規則
 5. 驗證 Anti-Pattern Checklist（見下方）
+6. 做 `references/taste.md` 第 8 節的出稿自檢（瞇眼測試、面積、Logo）；能截圖就截圖自己看一次
 
 ---
 
@@ -102,7 +113,10 @@ Cyan:       #0076A9   → 深色背景上的連結
 - [ ] 沒有使用 Tailwind 預設 `blue-500/600` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
 - [ ] 所有按鈕 CTA 是 `rounded-full`；容器、卡片是 `rounded-xl / rounded-2xl`
-- [ ] Hover 有視覺回饋（scale / color / shadow，至少一種）
+- [ ] Hover 有視覺回饋（color / shadow / 上移 2px，至少一種；列表與卡片不用 scale）
+- [ ] 品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）
+- [ ] 瞇眼看截圖，畫面主體是中性色，第一眼落在最重要的一個元素
+- [ ] 深色 / 彩色底上的 logo 是 `assets/logo/white/` 純白版，沒有白色底板
 
 ---
 
@@ -118,3 +132,8 @@ Cyan:       #0076A9   → 深色背景上的連結
 | Hero 以外的 `bg-black` | 用深色圖片 + 遮罩 |
 | `font-family: Arial` | `"Noto Sans TC"` |
 | 兩種品牌色在同一元件競爭 | 每個元件只用一種主色 |
+| 整條 `bg-[#060E9F]` 側欄 / header | 白或 `#F7F9FC` 底 + 細邊框；要深色用 `#1A1A1A` |
+| 導覽 active 用實心藍色大色塊 | 淺底 + 深色字 + 左側 3px 色條 |
+| 列表標題全部藍色 | `#1A1A1A` semibold，hover 才變化 |
+| 深色底 + 白色方塊 + 彩色 logo | 直接放純白版 logo |
+| `filter: invert(1)` 把 logo 轉白 | 用 `assets/logo/white/*-white.svg` |
