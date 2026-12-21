@@ -51,7 +51,7 @@ font-family: "PingFang TC", "Microsoft JhengHei", "Heiti TC", Arial, sans-serif;
 主標題色:   color: #1A1A1A
 說明文字:   color: #4B5563
 淡文字:     color: #6B7280
-CTA 按鈕:   background-color: #FF5000; color: #FFFFFF
+CTA 按鈕:   background-color: #FF5000; color: #FFFFFF; font-size: 20px; font-weight: 700（白字 3.28:1，只能用在 20px 以上粗體）
 次要按鈕:   background-color: #060E9F; color: #FFFFFF
 邊框分隔:   border-top: 1px solid #E5E7EB
 ```
@@ -124,7 +124,7 @@ CTA 按鈕:   background-color: #FF5000; color: #FFFFFF
 <table cellpadding="0" cellspacing="0">
   <tr>
     <td style="background-color: #FF5000; border-radius: 24px; padding: 14px 28px;">
-      <a href="..." style="color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; display: inline-block;">
+      <a href="..." style="color: #FFFFFF; font-weight: 700; font-size: 20px; text-decoration: none; display: inline-block;">
         立即查看
       </a>
     </td>

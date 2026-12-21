@@ -63,17 +63,17 @@ A3 Landscape: 420×297mm，解析度 300dpi，CMYK
 
 ```
 主標（Headline）:
-  - 數位大圖: Noto Sans TC 900，40–80px
-  - 小圖 / banner: Noto Sans TC 900，20–32px
+  - 數位大圖: Inter + Noto Sans TC 900，40–80px
+  - 小圖 / banner: Inter + Noto Sans TC 900，20–32px
 
 副標（Subhead）:
-  - Noto Sans TC 700，16–24px
+  - Inter + Noto Sans TC 700，16–24px
 
 說明文字:
-  - Noto Sans TC 500，12–16px
+  - Inter + Noto Sans TC 500，12–16px
 
 品牌標語 / Tagline:
-  - Noto Sans TC 700 italic 或 uppercase tracking-wide
+  - Inter + Noto Sans TC 700 italic 或 uppercase tracking-wide
 ```
 
 **行銷特別規則：**
@@ -87,7 +87,8 @@ A3 Landscape: 420×297mm，解析度 300dpi，CMYK
 ### 高能量版（Campaign / 活動）
 ```
 主視覺底色: #FF5000 橘色純底
-文字:       白色 #FFFFFF
+文字:       白色 #FFFFFF，只能用 20px 以上粗體（白字在橘底 3.28:1，只達大字門檻）；
+            小字說明改 #1A1A1A（5.30:1），或放在白色區塊內
 點綴:       #FFCE00 黃色小元素
 ```
 
@@ -113,7 +114,7 @@ A3 Landscape: 420×297mm，解析度 300dpi，CMYK
 ```
 行銷素材的「按鈕」視覺：
 - 背景: #FF5000
-- 文字: 白色 font-black uppercase
+- 文字: 白色 font-black uppercase，字級 ≥ 20px（白字在橘底 3.28:1，小於 20px 改 #1A1A1A 深字）
 - 形狀: 依媒材選擇
   - 數位: rounded-full（仍保持按鈕感）
   - 印刷: rounded-lg 或銳角（更有印刷質感）

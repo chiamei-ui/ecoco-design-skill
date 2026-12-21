@@ -7,8 +7,8 @@
 ## 基本規格
 
 ```
-實作工具: React + Tailwind CSS
-字型載入: Google Fonts — Noto Sans TC (weights: 400, 500, 600, 700, 900)
+實作工具: React + Tailwind CSS（**新專案**預設；改既有專案時沿用該專案原本的框架與元件庫，流程見 `references/prompting.md`「套用到既有專案」）
+字型載入: Google Fonts — Inter + Noto Sans TC (weights: 400, 500, 600, 700, 900)，寫法見 `references/brand-core.md`「載入方式」
 Icon:     React 專案用 lucide-react；單檔 HTML 用 lucide 的 inline SVG（stroke-width 1.75）
 頁面背景: bg-[#F7F9FC]
 ```
@@ -30,6 +30,8 @@ xl:  1280px → 卡片 4 欄
 - 格式篩選按鈕橫向滑動（`overflow-x-auto scrollbar-hide`）
 - Hero 文字 mobile `text-5xl`，desktop `md:text-6xl`
 
+**出稿前的四種寬度檢查：** 375px（手機）、768px（平板直式）、1024px（平板橫式 / 小筆電）、1440px（桌機）各截一張圖。檢查有沒有橫向捲動、文字被截斷、按鈕擠成兩行、表格爆出容器；表格在 375px 要能橫向捲動（`overflow-x-auto`），不要整頁被撐寬。
+
 ---
 
 ## HTML 模板結構
@@ -37,9 +39,11 @@ xl:  1280px → 卡片 4 欄
 ```html
 <html lang="zh-Hant">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 </head>
-<body class="bg-[#F7F9FC] font-['Noto_Sans_TC',system-ui,sans-serif] text-[#1A1A1A]">
+<body class="bg-[#F7F9FC] font-['Inter','Noto_Sans_TC',system-ui,sans-serif] text-[#1A1A1A]">
   <!-- Header -->
   <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-[#E5E7EB] h-16">...</header>
 
@@ -95,7 +99,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
       },
       colors: {
         ecoco: {

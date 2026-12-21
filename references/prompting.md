@@ -24,6 +24,7 @@
 | 網站 / Web App / 後台 | `references/surfaces/web.md` |
 | 簡報 | `references/surfaces/deck.md` |
 | 行銷素材 | `references/surfaces/marketing.md` |
+| 回收機螢幕 / App 版位 / FB 活動圖的尺寸 | `references/surfaces/platform-sizes.md` |
 | 電子報 / Email | `references/surfaces/email.md` |
 | 文件 / 規格書 | `references/surfaces/document.md` |
 
@@ -52,7 +53,7 @@
 
 ```
 ✓ 頁面背景: #F7F9FC（web）或 #FFFFFF（document）
-✓ 字型: "Noto Sans TC" 或 PingFang TC fallback（email）
+✓ 字型: "Inter", "Noto Sans TC", system-ui, sans-serif（email 用 PingFang TC fallback）
 ✓ 主強調色: 依 system variant
 ✓ 邊框: #E5E7EB
 ✓ 主文字: #1A1A1A
@@ -97,24 +98,29 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 2. 這個 surface 和其他 ecoco 系統看起來不同嗎？（系統識別確認）
 3. 主強調色是否只出現在一個主要行動上？
 4. 有沒有任何漸層色？
-5. 字型有沒有包含 Noto Sans TC？
+5. 字型堆疊是不是 Inter → Noto Sans TC？
 
 ---
 
 ### Step 7：Pre-Ship Checklist
 
-```
-□ 頁面背景正確（#F7F9FC 或依 surface 規則）
-□ 只有一個主要 CTA 使用主強調色
-□ 沒有 bg-gradient-*
-□ 字型包含 "Noto Sans TC"（或 email fallback）
-□ 沒有 Tailwind 預設藍 / 橘（blue-500, orange-500）
-□ Hero 以外沒有全黑背景
-□ 按鈕 CTA 是 rounded-full；容器是 rounded-xl / rounded-2xl
-□ Hover 有視覺回饋（至少一種：scale / color / shadow）
-□ Mobile 版面正確（web surface）
-□ 品牌色沒有互相競爭（同一元件只用一種主色）
-```
+逐項勾 **`SKILL.md` 的「Pre-Ship Checklist（出稿前確認）」**（含對比、鍵盤焦點、四種寬度、游標、減少動態）。
+出稿清單只維護 SKILL.md 那一份，本檔不另列，避免兩份規則走樣。
+
+---
+
+## 套用到既有專案（改版，不是從零做）
+
+既有系統（例如已上線的後台）要套 ECOCO 規範時，**不要整頁重寫**，照下面做：
+
+1. **先盤點，不動手**：讀 `package.json` 確認框架與版本（React / Vue、Tailwind v3 或 v4、元件庫），找出現有的主題變數（CSS 變數、`tailwind.config`、theme 檔）與共用元件（Button、Card、Nav）。把盤點結果列給使用者看。
+2. **只換 token**：把品牌色、字型堆疊、圓角、陰影對到 `references/brand-core.md`，改在原本的主題變數或設定檔裡。**保留**原本的元件結構、檔案位置、props 與商業邏輯；不要換框架、不要換元件庫。
+3. **分批改**：一次只改一批元件（例如先按鈕、再導覽、再列表），每批改完做三項檢查：
+   - 對比（`references/brand-core.md`「Contrast」）
+   - 鍵盤焦點（Tab 走一遍）
+   - 響應式（375 / 768 / 1024 / 1440px 截圖）
+4. **衝突時**：既有元件的寫法和本 skill 衝突（例如原本 hover 用 scale），以本 skill 為準改掉，並在回報裡列出改了哪些既有行為。
+5. 全部改完，照 `SKILL.md` Pre-Ship Checklist 做最後檢查。
 
 ---
 
@@ -127,8 +133,8 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 - System variant: [選擇系統]
 - 頁面背景: #F7F9FC
 - Header: sticky bg-white border-b border-[#E5E7EB] h-16
-- 主 CTA: bg-[#FF5000]（或依 variant）text-white rounded-full font-bold
-- 字型: "Noto Sans TC"
+- 主 CTA: bg-[#FF5000]（或依 variant）text-white text-xl rounded-full font-bold（橘底白字只限 20px 以上粗體）
+- 字型: "Inter", "Noto Sans TC", system-ui, sans-serif
 - 禁止漸層色
 - 卡片: rounded-2xl bg-white border border-[#E5E7EB] shadow-sm
 ```
@@ -140,7 +146,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 - System variant: [選擇系統]
 - 需要的投影片類型: [Cover / Section / Content / Data / Quote / Closing]
 - 投影片數量: [N 張]
-- 字型: Noto Sans TC 900/700/500
+- 字型: Inter + Noto Sans TC 900/700/500
 - 禁止漸層、繁複動畫
 ```
 
@@ -176,5 +182,8 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 | 用了漸層背景 | 換成純色 |
 | 多個橘色 CTA | 其他按鈕改 Secondary（藍色）或 Ghost |
 | Hero 外的黑色背景 | 改用深色圖片 + 遮罩，或改用 `#1A1A1A` 深灰 |
-| 忘記 Noto Sans TC | 在 `<link>` 或 `font-family` 補上 |
+| 忘記 Inter / Noto Sans TC | 照 `references/brand-core.md`「載入方式」補 `<link>` 與 `font-family` |
+| 小按鈕橘底白字 | 改藍色 Secondary，或橘底 + `text-[#1A1A1A]` |
+| 文字用 `#9CA3AF` | 改 `#6B7280` |
+| 按鈕沒有焦點樣式 | 加 `focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2` |
 | `rounded-full` 用在大容器 | 換成 `rounded-xl` / `rounded-2xl` |

@@ -15,7 +15,7 @@
 --ecoco-yellow:     #FFCE00   /* 輔助標記（folder icon、highlight） */
 --ecoco-light-blue: #8EB9C9   /* 圖表、說明性區塊 */
 --ecoco-beige:      #FAE0B8   /* 暖色說明區塊背景 */
---ecoco-cyan:       #0076A9   /* 深色背景上的連結 */
+--ecoco-cyan:       #0076A9   /* 白 / 淺色背景上的連結（深色底上不可當文字） */
 ```
 
 ### Semantic Tokens（語意色——可被 surface 覆蓋，但不能違反品牌色）
@@ -31,14 +31,14 @@
 --text-primary:     #1A1A1A   /* 主要內文 */
 --text-secondary:   #4B5563   /* 說明文字 */
 --text-muted:       #6B7280   /* 標籤、次要標題 */
---text-placeholder: #9CA3AF   /* Input placeholder */
+--text-placeholder: #6B7280   /* Input placeholder（#9CA3AF 只有 2.54:1，已停用） */
 
 /* Borders */
 --border-default: #E5E7EB
 --border-inner:   #F0F3F7   /* 元件內部分隔線 */
 
 /* Status */
---status-success: #22C55E   /* green-500 */
+--status-success: #15803D   /* green-700；白字 5.02:1（green-500 只有 2.28:1） */
 --status-error:   #DC2626   /* red-600，用於受限資源 */
 --status-info:    #060E9F   /* ecoco-blue */
 ```
@@ -50,12 +50,31 @@
 ### Font Stack
 
 ```css
-font-family: "Noto Sans TC", "system-ui", sans-serif;
+font-family: "Inter", "Noto Sans TC", system-ui, sans-serif;
 ```
 
+- 英文、數字用 **Inter**，中文用 **Noto Sans TC**（Inter 沒有中文字，瀏覽器會自動落到 Noto Sans TC），依公司設計規範
+- Inter 必須排在 Noto Sans TC 前面；反過來排，Noto Sans TC 會把英文數字也吃掉
+- `system-ui` 不加引號（它是關鍵字，加了引號會被當成字型名稱而失效）
 - 繁體中文優先
 - 禁止 Arial / Helvetica 作為中文字型
 - 等寬字型（程式碼）：`font-mono`（系統預設 mono stack）
+- Email 例外：信件軟體不載 web font，改用 `references/surfaces/email.md` 的系統字型堆疊
+
+### 載入方式
+
+**HTML / 單檔頁面（Google Fonts，一個 `<link>` 同時載兩種字型）：**
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+```
+
+**Next.js：** 用 `next/font/google` 的 `Inter` 與 `Noto_Sans_TC`，各自設 `variable`，再在 Tailwind `fontFamily.sans` 依「Inter → Noto Sans TC」順序引用。
+
+**Tailwind：** `fontFamily.sans` 設定見 `references/surfaces/web.md`「Tailwind Config」。
+
+**簡報 / 設計軟體：** 本機需安裝 Inter 與 Noto Sans TC 兩套字型；英文、數字設 Inter，中文設 Noto Sans TC。
 
 ### Weight Hierarchy（字重階層）
 
@@ -149,6 +168,38 @@ Floating button: z-30
   `#060E9F` 不可作為側欄、header、頁面背景、實心 active 大色塊。
   介面需要深色區塊時用中性深色 `#1A1A1A` / `#14161F`。詳見 `taste.md`
 - 深色或彩色底上的 logo 一律用 `assets/logo/white/` 純白版
+
+---
+
+## Contrast（文字對比，WCAG 2）
+
+門檻：一般文字 ≥ **4.5:1**；大字（≥ 24px，或 ≥ 18.67px 粗體）≥ **3:1**；焦點框、圖示等非文字元素 ≥ 3:1。
+下表每個數字都用 WCAG 相對亮度公式實算（半透明底色已先與白底混色再算）。
+
+| 文字 | 底色 | 對比 | 結論 |
+|---|---|---|---|
+| 白 `#FFFFFF` | 橘 `#FF5000` | 3.28 | 只限 `text-xl`（20px）以上粗體 |
+| 白 `#FFFFFF` | 橘 hover `#E64800` | 3.97 | 同上 |
+| 深 `#1A1A1A` | 橘 `#FF5000` | 5.30 | 小按鈕可用 |
+| 深 `#1A1A1A` | 橘 hover `#E64800` | 4.39 | ✗ 深字橘鈕 hover 不可加深底色 |
+| 白 `#FFFFFF` | 藍 `#060E9F` | 13.37 | 任何字級 |
+| 白 `#FFFFFF` | 藍 hover `#050B7F` | 15.43 | 任何字級 |
+| 白 `#FFFFFF` | `green-700` `#15803D` | 5.02 | 完成狀態用這個 |
+| 白 `#FFFFFF` | `green-500` `#22C55E` | 2.28 | ✗ 不可用 |
+| 白 `#FFFFFF` | `red-600` `#DC2626` | 4.83 | 可用 |
+| 青 `#0076A9` | 白 `#FFFFFF` | 5.04 | 白底連結可用 |
+| 青 `#0076A9` | `#F7F9FC` | 4.78 | 淺底連結可用 |
+| 青 `#0076A9` | `#1A1A1A` | 3.45 | ✗ 深色底不可用 |
+| 白 `#FFFFFF` | `#1A1A1A` | 17.40 | 深色底連結用白字 + 底線 |
+| `#6B7280` | 白 `#FFFFFF` | 4.83 | 輔助文字、placeholder 最淺到這 |
+| `#6B7280` | `#F7F9FC` | 4.58 | 可用 |
+| `#6B7280` | `#F0F3F7` | 4.34 | ✗ 灰底上改用 `#4B5563` |
+| `#4B5563` | `#F0F3F7` | 6.79 | 可用 |
+| `#9CA3AF` | 白 `#FFFFFF` | 2.54 | ✗ 不可當文字 |
+| `#7A6000` | `#FFCE00`/20（= `#FFF5CC`） | 5.48 | 黃色 badge 文字 |
+| `#FF5000` | `orange-50` `#FFF7ED` | 3.09 | ✗ 橘字不可用在淺橘底 |
+| `red-700` `#B91C1C` | `red-50` `#FEF2F2` | 5.91 | 錯誤 badge |
+| `#060E9F`（焦點框） | `#F7F9FC` | 12.67 | 焦點框可用 |
 
 ---
 

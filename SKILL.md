@@ -33,8 +33,8 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 → 詳見 `references/system-variants.md`
 
 ### 4. Chinese Typography First
-所有介面文字使用 **Noto Sans TC**。標題 `font-black`，正文 `font-medium`。
-禁止 Arial / Helvetica 作為中文字型。
+字型堆疊一律 `"Inter", "Noto Sans TC", system-ui, sans-serif`：英文、數字用 **Inter**，中文由 **Noto Sans TC** 補上。標題 `font-black`，正文 `font-medium`。
+禁止 Arial / Helvetica 作為中文字型。載入方式見 `references/brand-core.md` 的 Font Stack。
 
 ### 5. Structural Depth, Not Decoration
 層次感用陰影、留白、色塊分隔建立，不用裝飾線條或多餘圖形。
@@ -58,7 +58,7 @@ Blue:       #060E9F   → 次要 CTA、info badge、細指示條（禁止大面�
 Yellow:     #FFCE00   → 輔助標記（folder、highlight）
 Light Blue: #8EB9C9   → 圖表、說明性區塊
 Beige:      #FAE0B8   → 暖色說明區塊背景
-Cyan:       #0076A9   → 深色背景上的連結
+Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可當文字，對比不足）
 ```
 
 ---
@@ -93,6 +93,7 @@ Cyan:       #0076A9   → 深色背景上的連結
 ## Agent Workflow（AI agent 操作步驟）
 
 詳細 7 步驟流程見 `references/prompting.md`。
+**改既有專案**（不是從零做）時，改走 `references/prompting.md` 的「套用到既有專案」流程：先盤點框架、元件與主題變數，只換 token，分批改、每批檢查。
 
 **快速版：**
 1. 確認 surface type → 載入對應 surface reference
@@ -109,7 +110,7 @@ Cyan:       #0076A9   → 深色背景上的連結
 - [ ] 頁面背景是 `#F7F9FC`（不是純白）
 - [ ] 只有一個元素使用 `#FF5000` 橘色
 - [ ] 沒有任何 `bg-gradient-*`
-- [ ] 字型包含 `"Noto Sans TC"`
+- [ ] 字型堆疊是 `"Inter", "Noto Sans TC", system-ui, sans-serif`，兩種字型都有載入
 - [ ] 沒有使用 Tailwind 預設 `blue-500/600` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
 - [ ] 所有按鈕 CTA 是 `rounded-full`；容器、卡片是 `rounded-xl / rounded-2xl`
@@ -118,6 +119,11 @@ Cyan:       #0076A9   → 深色背景上的連結
 - [ ] 品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）
 - [ ] 瞇眼看截圖，畫面主體是中性色，第一眼落在最重要的一個元素
 - [ ] 深色 / 彩色底上的 logo 是 `assets/logo/white/` 純白版，沒有白色底板
+- [ ] **文字對比**：一般文字 ≥ 4.5:1，大字（≥ 24px，或 ≥ 18.67px 粗體）≥ 3:1。橘底 `#FF5000` 白字只有 3.28:1，只能用在 `text-xl`（20px）以上粗體；常用組合的實算值見 `references/brand-core.md`「Contrast」
+- [ ] **鍵盤焦點**：用 Tab 走一遍，每個可點元素都看得到焦點框（`focus-visible:ring-*`）；寫了 `outline-none` 就一定要有替代的 ring
+- [ ] **四種寬度**（web surface）：在 375 / 768 / 1024 / 1440px 各截一張圖，沒有跑版、橫向捲動或文字被截斷
+- [ ] **游標**：按鈕、可點卡片、可點列表列都有 `cursor-pointer`；停用狀態用 `cursor-not-allowed` 或 `cursor-default`
+- [ ] **減少動態**：有 transition / transform / animate 的元素都加了 `motion-reduce:` 版本（見 `references/components.md`「Motion」）
 
 ---
 
@@ -131,10 +137,14 @@ Cyan:       #0076A9   → 深色背景上的連結
 | `rounded-full` 用在矩形容器 | `rounded-xl` / `rounded-2xl` |
 | 多個橘色 CTA 同頁 | 一個橘色，其他用藍色 / ghost |
 | Hero 以外的 `bg-black` | 用深色圖片 + 遮罩 |
-| `font-family: Arial` | `"Noto Sans TC"` |
+| `font-family: Arial` | `"Inter", "Noto Sans TC", system-ui, sans-serif` |
 | 兩種品牌色在同一元件競爭 | 每個元件只用一種主色 |
 | 整條 `bg-[#060E9F]` 側欄 / header | 白或 `#F7F9FC` 底 + 細邊框；要深色用 `#1A1A1A` |
 | 導覽 active 用實心藍色大色塊 | 淺底 + 深色字 + 左側 3px 色條 |
 | 列表標題全部藍色 | `#1A1A1A` semibold，hover 才變化 |
 | 深色底 + 白色方塊 + 彩色 logo | 直接放純白版 logo |
 | `filter: invert(1)` 把 logo 轉白 | 用 `assets/logo/white/*-white.svg` |
+| 小按鈕（`text-sm` / `text-base`）橘底白字 | 改藍色 Secondary，或橘底 + `text-[#1A1A1A]` |
+| 深色底上用 `#0076A9` 青藍當連結文字 | `text-white underline` |
+| 文字用 `#9CA3AF`（2.54:1） | 輔助文字最淺用 `#6B7280` |
+| `outline-none` 卻沒有焦點樣式 | 加 `focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2` |

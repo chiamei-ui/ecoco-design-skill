@@ -27,12 +27,12 @@ Notion / MD:  依平台預設，強調一致的 heading 層次
 ## 字型規格
 
 ```
-標題 H1:  Noto Sans TC 900，28–36px，tracking-tight
-標題 H2:  Noto Sans TC 700，20–24px
-標題 H3:  Noto Sans TC 700，16–18px
-內文:     Noto Sans TC 500，15–16px，line-height 1.8（比 web 更寬）
+標題 H1:  Inter + Noto Sans TC 900，28–36px，tracking-tight
+標題 H2:  Inter + Noto Sans TC 700，20–24px
+標題 H3:  Inter + Noto Sans TC 700，16–18px
+內文:     Inter + Noto Sans TC 500，15–16px，line-height 1.8（比 web 更寬）
 程式碼:   等寬字型（Fira Code / Consolas）14px
-引用:     Noto Sans TC 500 italic，15px，帶左邊框
+引用:     Inter + Noto Sans TC 500 italic，15px，帶左邊框
 ```
 
 ---
@@ -62,8 +62,8 @@ Code block:  bg-[#F7F9FC]
 ### Callout 框（重要提示）
 ```
 資訊（Info）:  bg-blue-50, border-l-4 border-[#060E9F], text-[#060E9F]
-警示（Note）:  bg-orange-50, border-l-4 border-[#FF5000], text-[#FF5000]
-危險（Warn）:  bg-red-50, border-l-4 border-red-600, text-red-600
+警示（Note）:  bg-orange-50, border-l-4 border-[#FF5000], text-[#1A1A1A]（橘字在 orange-50 上只有 3.09:1）
+危險（Warn）:  bg-red-50, border-l-4 border-red-600, text-red-700（red-600 在 red-50 上只有 4.41:1）
 成功（Done）:  bg-green-50, border-l-4 border-green-500, text-green-700
 ```
 
