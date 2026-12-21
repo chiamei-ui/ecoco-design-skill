@@ -42,6 +42,7 @@ your-project/
 └── references/
     ├── brand-core.md
     ├── components.md
+    ├── shared/              ← 品牌無關的共用細節（必帶，其他檔會連過去）
     └── surfaces/web.md
 ```
 
@@ -112,6 +113,8 @@ ecoco-design/
     ├── components.md            ← 元件規則（按鈕、卡片、badge 等）
     ├── system-variants.md       ← 不同系統如何差異化視覺識別
     ├── prompting.md             ← AI agent 7 步驟工作流程
+    ├── shared/                  ← 品牌無關的共用細節（對比、焦點、游標、減少動態、膠囊留白、四種寬度、既有專案流程、出稿共用檢查）
+    │                               也被 bianlijia-design（台塑便利家）引用，改一次兩個品牌同時生效；不准放品牌色碼
     └── surfaces/
         ├── web.md               ← 網站 / Web App / 後台
         ├── deck.md              ← 簡報

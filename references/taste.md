@@ -98,7 +98,7 @@ Logo:         白色版（見第 6 節）
 - 分隔優先順序：**留白 > 1px 細線 `#E5E7EB` > 淺底色 > 陰影**。不要四種一起用。
 - 陰影只用一種柔和層級（`shadow-sm` 或 `shadow-[0_1px_3px_rgba(0,0,0,0.06)]`），浮層（modal、dropdown）才用較深陰影。
 - 卡片 hover 只做「陰影加深」或「上移 2px」，**不要 `scale-105`**（列表會抖動、文字會糊）。
-- 動畫 150–250ms，只用在狀態回饋；不要進場淡入、視差、自動輪播。所有動畫都要有 `motion-reduce:` 版本（見 `components.md`「Motion」）。
+- 動畫 150–250ms，只用在狀態回饋；不要進場淡入、視差、自動輪播。所有動畫都要有 `motion-reduce:` 版本（見 `references/shared/accessibility.md` 第 4 節）。
 - Logo 一個畫面只出現一次（header 或側欄頂端擇一），不要 icon rail 放 icon、header 又放 wordmark。
 
 ---
@@ -140,7 +140,7 @@ Logo:         白色版（見第 6 節）
 3. **主角檢查**：橘色是不是只有一個地方？
 4. **Logo 檢查**：深色底上的 logo 是不是白色版、沒有底板？
 5. **層次檢查**：拿掉所有顏色（灰階看）時，資訊層次還清楚嗎？清楚才代表層次是靠字重、大小、留白建立，而不是靠顏色硬撐。
-6. **可用性檢查**：對比、鍵盤焦點、四種寬度（375 / 768 / 1024 / 1440）、游標、減少動態，逐項照 `SKILL.md` 的 Pre-Ship Checklist 勾。
+6. **可用性檢查**：對比、鍵盤焦點、四種寬度（375 / 768 / 1024 / 1440）、游標、減少動態，逐項照 `SKILL.md` 的 Pre-Ship Checklist 與 `references/shared/pre-ship-checklist.md` 勾。
 
 ---
 

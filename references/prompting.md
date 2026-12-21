@@ -111,16 +111,10 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 
 ## 套用到既有專案（改版，不是從零做）
 
-既有系統（例如已上線的後台）要套 ECOCO 規範時，**不要整頁重寫**，照下面做：
-
-1. **先盤點，不動手**：讀 `package.json` 確認框架與版本（React / Vue、Tailwind v3 或 v4、元件庫），找出現有的主題變數（CSS 變數、`tailwind.config`、theme 檔）與共用元件（Button、Card、Nav）。把盤點結果列給使用者看。
-2. **只換 token**：把品牌色、字型堆疊、圓角、陰影對到 `references/brand-core.md`，改在原本的主題變數或設定檔裡。**保留**原本的元件結構、檔案位置、props 與商業邏輯；不要換框架、不要換元件庫。
-3. **分批改**：一次只改一批元件（例如先按鈕、再導覽、再列表），每批改完做三項檢查：
-   - 對比（`references/brand-core.md`「Contrast」）
-   - 鍵盤焦點（Tab 走一遍）
-   - 響應式（375 / 768 / 1024 / 1440px 截圖）
-4. **衝突時**：既有元件的寫法和本 skill 衝突（例如原本 hover 用 scale），以本 skill 為準改掉，並在回報裡列出改了哪些既有行為。
-5. 全部改完，照 `SKILL.md` Pre-Ship Checklist 做最後檢查。
+既有系統要套 ECOCO 規範時，**不要整頁重寫**，照 `references/shared/existing-project.md` 的 5 步驟做（先盤點、只換 token、分批改並檢查、衝突以本 skill 為準、最後出稿檢查）。ECOCO 對應的檔案：
+- 品牌 token 檔：`references/brand-core.md`（品牌色、字型堆疊、圓角、陰影）
+- 品牌對比表：`references/brand-core.md`「Contrast」
+- 出稿檢查：`SKILL.md` 的 Pre-Ship Checklist
 
 ---
 

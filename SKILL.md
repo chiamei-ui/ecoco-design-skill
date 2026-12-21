@@ -87,13 +87,14 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - `references/components.md` → 元件樣式規則
 - `references/system-variants.md` → 如何讓不同系統有各自識別
 - `assets/catalog.md` → 需要使用 logo、圖形素材或 IP 角色時
+- `references/shared/` → 品牌無關的共用細節（對比門檻、鍵盤焦點、游標、減少動態、膠囊按鈕留白、四種寬度、既有專案流程、出稿共用檢查）。這個資料夾也被 `bianlijia-design`（台塑便利家）引用，**改它兩個品牌同時生效**，規則見 `references/shared/README.md`
 
 ---
 
 ## Agent Workflow（AI agent 操作步驟）
 
 詳細 7 步驟流程見 `references/prompting.md`。
-**改既有專案**（不是從零做）時，改走 `references/prompting.md` 的「套用到既有專案」流程：先盤點框架、元件與主題變數，只換 token，分批改、每批檢查。
+**改既有專案**（不是從零做）時，改走 `references/shared/existing-project.md` 的流程（ECOCO 對應檔案見 `references/prompting.md`「套用到既有專案」）：先盤點框架、元件與主題變數，只換 token，分批改、每批檢查。
 
 **快速版：**
 1. 確認 surface type → 載入對應 surface reference
@@ -101,7 +102,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 3. 套用 brand tokens（colors、type、spacing）
 4. 建構元件，依 `references/components.md` 規則
 5. 驗證 Anti-Pattern Checklist（見下方）
-6. 做 `references/taste.md` 第 8 節的出稿自檢（瞇眼測試、面積、Logo）；能截圖就截圖自己看一次
+6. 做 `references/taste.md` 第 8 節的出稿自檢（瞇眼測試、面積、Logo），再勾 `references/shared/pre-ship-checklist.md`；能截圖就截圖自己看一次
 
 ---
 
@@ -114,16 +115,12 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - [ ] 沒有使用 Tailwind 預設 `blue-500/600` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
 - [ ] 所有按鈕 CTA 是 `rounded-full`；容器、卡片是 `rounded-xl / rounded-2xl`
-- [ ] 膠囊按鈕有圖示時，圖示側與文字側留白照 `references/components.md`「膠囊按鈕的圖示與文字留白」的公式算，不是左右等寬
-- [ ] Hover 有視覺回饋（color / shadow / 上移 2px，至少一種；列表與卡片不用 scale）
 - [ ] 品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）
 - [ ] 瞇眼看截圖，畫面主體是中性色，第一眼落在最重要的一個元素
 - [ ] 深色 / 彩色底上的 logo 是 `assets/logo/white/` 純白版，沒有白色底板
-- [ ] **文字對比**：一般文字 ≥ 4.5:1，大字（≥ 24px，或 ≥ 18.67px 粗體）≥ 3:1。橘底 `#FF5000` 白字只有 3.28:1，只能用在 `text-xl`（20px）以上粗體；常用組合的實算值見 `references/brand-core.md`「Contrast」
-- [ ] **鍵盤焦點**：用 Tab 走一遍，每個可點元素都看得到焦點框（`focus-visible:ring-*`）；寫了 `outline-none` 就一定要有替代的 ring
-- [ ] **四種寬度**（web surface）：在 375 / 768 / 1024 / 1440px 各截一張圖，沒有跑版、橫向捲動或文字被截斷
-- [ ] **游標**：按鈕、可點卡片、可點列表列都有 `cursor-pointer`；停用狀態用 `cursor-not-allowed` 或 `cursor-default`
-- [ ] **減少動態**：有 transition / transform / animate 的元素都加了 `motion-reduce:` 版本（見 `references/components.md`「Motion」）
+- [ ] **文字對比（ECOCO 色）**：橘底 `#FF5000` 白字只有 3.28:1，只能用在 `text-xl`（20px）以上粗體；常用組合的實算值見 `references/brand-core.md`「Contrast」
+- [ ] **焦點色**：焦點框用 `#060E9F`（`focus-visible:ring-[#060E9F]`）；深色 / 藍 / 橘底上改白色 ring
+- [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、瞇眼與灰階測試）
 
 ---
 

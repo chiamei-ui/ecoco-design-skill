@@ -54,84 +54,19 @@ cursor-pointer
 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2
 motion-reduce:transition-none motion-reduce:hover:translate-y-0
 ```
-- **焦點：** 只用 `focus-visible`（鍵盤操作才出現，滑鼠點擊不會出框）。`ring-offset-2` 會在按鈕和 ring 之間留一圈底色，所以藍色按鈕配藍色 ring 也看得出來。ring `#060E9F` 對 `#F7F9FC` 頁面底 12.67:1。
+通用規則（只用 `focus-visible`、`ring-offset` 的作用、`ring-inset`、游標、減少動態寫法）見 `references/shared/accessibility.md`。ECOCO 的值：
+- **焦點色：** `#060E9F`，對 `#F7F9FC` 頁面底 12.67:1。藍色按鈕配藍色 ring 也看得出來，因為 `ring-offset-2` 留了一圈底色。
 - **深色底（`#1A1A1A`、Hero、藍底、橘底）上：** ring 改 `focus-visible:ring-white focus-visible:ring-offset-[#1A1A1A]`（或該區底色）。
-- **游標：** Tailwind v4 起 `<button>` 預設不是手指游標，一律寫 `cursor-pointer`。停用狀態用 `cursor-not-allowed`（不能按）或 `cursor-default`（已完成）。
+- **游標：** 停用狀態用 `cursor-not-allowed`（不能按）或 `cursor-default`（已完成，例如 Done State）。
 - **減少動態：** 有 `hover:-translate-y-*`、`transition-*` 的按鈕都要加 `motion-reduce:` 版本，見本檔「Motion」。
 
 ### 膠囊按鈕的圖示與文字留白（Pill Padding）
 
-**適用情境：** 只限兩端全圓的膠囊按鈕（`rounded-full`，圓角半徑 = 按鈕高的一半）。ECOCO 的按鈕 CTA 都是 `rounded-full`，所以只要按鈕裡有圖示，或很在意文字離邊的距離，就要套這個公式。一般圓角按鈕（`rounded-lg` 等）不用。
-
-**為什麼：** 膠囊的兩端是半圓，上下沒有邊。左右照方形按鈕留一樣的 padding 會出兩個問題：
-1. 圖示不在半圓的圓心上，看起來偏 8–10px。
-2. 半圓切掉了文字旁的角落，文字看起來比 padding 寫的更貼邊。
-
-**公式**（H = 按鈕高、r = H / 2、icon = 圖示尺寸、px = 原本的左右留白）：
-
-| 位置 | 留白 | 說明 |
-|---|---|---|
-| 圖示側 | `(H − icon) / 2` | 圖示上下左右離邊一樣遠，落在半圓圓心上 |
-| 文字側 | `px + r × (1 − π/4)` ≈ `px + r × 0.2146` | 把兩個圓角切掉的面積平均攤在按鈕高上，補回去 |
-
-> 文字側的通式是 `r² × (1 − π/4) / R`（R = 按鈕高的一半），膠囊按鈕 r = R，化簡成 `r × (1 − π/4)`。分母是**半高**不是整個按鈕高，網路上的二手轉述有寫錯的。
-
-**ECOCO 常用尺寸範例：**
-
-| 按鈕高 | 圖示 | 原本左右留白 | 圖示側留白 | 文字側留白 |
-|---|---|---|---|---|
-| 40px（`h-10`） | 20px | 20px（`px-5`） | (40 − 20) / 2 = **10px** | 20 + 20 × 0.2146 = 24.29 ≈ **24px** |
-| 48px（`h-12`） | 24px | 24px（`px-6`） | (48 − 24) / 2 = **12px** | 24 + 24 × 0.2146 = 29.15 ≈ **29px** |
-
-純圖示的膠囊按鈕兩側都用圖示側公式，結果就是正圓。
-
-**HTML 結構（必守）：** 圖示加 `class="icon"`，文字**一定要包在 `<span class="label">` 裡**。
-CSS 的 `:first-child` / `:last-child` 只算元素、不算裸文字；文字沒包起來時，按鈕裡唯一的元素是圖示，它同時是 first-child 和 last-child，兩側都會套圖示側公式，文字側只剩 10px。
-```html
-<!-- 左圖示 -->
-<button class="pill"><svg class="icon" aria-hidden="true">…</svg><span class="label">下載報告</span></button>
-<!-- 右圖示 -->
-<button class="pill"><span class="label">下一步</span><svg class="icon" aria-hidden="true">…</svg></button>
-<!-- 純文字（兩側都套文字側公式） -->
-<button class="pill"><span class="label">送出</span></button>
-```
-
-**CSS 寫法：**
-```css
-.pill {
-  --h: 40px;     /* 按鈕高 */
-  --icon: 20px;  /* 圖示尺寸 */
-  --px: 20px;    /* 原本的左右留白 */
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--h);
-  padding-inline: var(--px);
-  border-radius: 9999px;
-  cursor: pointer;
-}
-/* 鍵盤焦點：膠囊外圍留 2px 底色再畫 2px 品牌藍；深色底上把 #060E9F 換成 #FFFFFF */
-.pill:focus-visible {
-  outline: 2px solid #060E9F;
-  outline-offset: 2px;
-}
-/* 圖示側：讓圖示落在半圓圓心 */
-.pill:has(> .icon:first-child) { padding-inline-start: calc((var(--h) - var(--icon)) / 2); }
-.pill:has(> .icon:last-child)  { padding-inline-end:   calc((var(--h) - var(--icon)) / 2); }
-/* 文字側：補回半圓切掉的寬度 r × (1 − π/4)，0.2146 = 1 − π/4 */
-.pill > .label:first-child { margin-inline-start: calc(var(--h) / 2 * 0.2146); }
-.pill > .label:last-child  { margin-inline-end:   calc(var(--h) / 2 * 0.2146); }
-```
-Tailwind 直接寫算好的數字，例如 40px 高、左側 20px 圖示：`h-10 pl-[10px] pr-6 gap-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2`。
-
-焦點用 `outline` + `outline-offset`（或 Tailwind 的 `ring` + `ring-offset`）都會沿著 `border-radius` 畫成膠囊形，不會影響上面算好的留白。膠囊按鈕的配色仍照上面各按鈕的字級與對比規則：40px 高的膠囊通常是 `text-sm` / `text-base`，**不可用橘底白字**。
-
-**中文字要看畫面微調：** 日文字已知會比按鈕的垂直中線偏上；中文字有沒有同樣現象還沒驗證。做完要截圖實際看一次，偏了再用 `padding-top` 或 `line-height` 微調。
-
-**來源：**
-- Diego Haz（Ariakit 作者）原文（公式在影片裡）：https://x.com/diegohaz/status/2126399656791822658
-- Ariakit 實作（公式與註解以這份程式為準）：https://github.com/ariakit/ariakit/blob/a456444ebfca400daee2e4d5a0a27c3e773cf0f0/packages/ariakit-ui/src/styles/slot-frame.css#L190-L202 ，相關 PR：https://github.com/ariakit/ariakit/pull/8601
-- 起因（hiromi maeo 影片的中文轉述）：https://www.threads.com/@bing_sunzhi/post/DhJrt7wTUNA
+ECOCO 的按鈕 CTA 都是 `rounded-full`，所以只要按鈕裡有圖示，或很在意文字離邊的距離，就要套留白公式。
+**公式、40 / 48px 範例、HTML 結構（文字必包 `<span class="label">`）、CSS 寫法與來源**見 `references/shared/pill-padding.md`。ECOCO 的值：
+- CSS 的 `--focus` 用 `#060E9F`；深色底上用 `#FFFFFF`。
+- Tailwind 範例（40px 高、左側 20px 圖示）：`h-10 pl-[10px] pr-6 gap-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2`。
+- 膠囊按鈕的配色仍照上面各按鈕的字級與對比規則：40px 高的膠囊通常是 `text-sm` / `text-base`，**不可用橘底白字**。
 
 ---
 
@@ -385,21 +320,4 @@ Spinner: w-5 h-5 border-2 border-[#E5E7EB] border-t-[#FF5000] rounded-full anima
 
 ## Motion（動態與減少動態）
 
-```
-時長:     150–250ms，只用在狀態回饋（hover、展開、切換），見 taste.md 第 5 節
-減少動態: 所有 transition / transform / animate 都加 motion-reduce: 版本
-  transition-*        → motion-reduce:transition-none
-  hover:-translate-y-* → motion-reduce:hover:translate-y-0
-  animate-pulse       → motion-reduce:animate-none
-  animate-spin        → motion-reduce:animate-[spin_1.5s_linear_infinite]（放慢，不停）
-```
-純 CSS 寫法：
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-```
+時長（150–250ms，只用在狀態回饋）、`motion-reduce:` 對照表（`transition-*`、`hover:-translate-y-*`、`animate-pulse`、`animate-spin` 放慢不停）與純 CSS 寫法，見 `references/shared/accessibility.md` 第 4 節。本檔各元件的 class 已照該表加好 `motion-reduce:` 版本。

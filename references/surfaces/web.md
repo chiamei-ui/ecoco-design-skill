@@ -7,7 +7,7 @@
 ## 基本規格
 
 ```
-實作工具: React + Tailwind CSS（**新專案**預設；改既有專案時沿用該專案原本的框架與元件庫，流程見 `references/prompting.md`「套用到既有專案」）
+實作工具: React + Tailwind CSS（**新專案**預設；改既有專案時沿用該專案原本的框架與元件庫，流程見 `references/prompting.md`「套用到既有專案」與 `references/shared/existing-project.md`）
 字型載入: Google Fonts — Inter + Noto Sans TC (weights: 400, 500, 600, 700, 900)，寫法見 `references/brand-core.md`「載入方式」
 Icon:     React 專案用 lucide-react；單檔 HTML 用 lucide 的 inline SVG（stroke-width 1.75）
 頁面背景: bg-[#F7F9FC]
@@ -30,7 +30,7 @@ xl:  1280px → 卡片 4 欄
 - 格式篩選按鈕橫向滑動（`overflow-x-auto scrollbar-hide`）
 - Hero 文字 mobile `text-5xl`，desktop `md:text-6xl`
 
-**出稿前的四種寬度檢查：** 375px（手機）、768px（平板直式）、1024px（平板橫式 / 小筆電）、1440px（桌機）各截一張圖。檢查有沒有橫向捲動、文字被截斷、按鈕擠成兩行、表格爆出容器；表格在 375px 要能橫向捲動（`overflow-x-auto`），不要整頁被撐寬。
+**出稿前的四種寬度檢查：** 375 / 768 / 1024 / 1440px 各截一張圖，檢查項目（橫向捲動、文字截斷、按鈕擠成兩行、表格爆出容器、表格在 375px 要能 `overflow-x-auto` 橫向捲動）見 `references/shared/responsive-check.md`。
 
 ---
 
