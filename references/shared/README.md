@@ -9,7 +9,7 @@
 | Skill | 入口 | 怎麼引用 |
 |---|---|---|
 | `ecoco-design`（ECOCO） | `SKILL.md` | `references/shared/...` |
-| `bianlijia-design`（台塑便利家） | `../bianlijia-design/SKILL.md` | `../ecoco-design/references/shared/...` |
+| `bianlijia-design`（台塑便利家） | [`../../../bianlijia-design/SKILL.md`](../../../bianlijia-design/SKILL.md)（兩個 skill 並排放在同一層） | 從它的 SKILL.md 寫 `../ecoco-design/references/shared/...` |
 
 **改這裡的任何一個檔，上面兩個 skill 會同時生效。** 改之前確認兩個品牌都適用；
 只適用一個品牌的規則，寫回該品牌自己的 skill。
