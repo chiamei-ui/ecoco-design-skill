@@ -31,7 +31,7 @@
 1. **One Orange Rule** — 每個畫面只有一個元素使用橘色 `#FF5000`
 2. **No Gradient Rule** — 所有背景、按鈕一律純色，禁止漸層
 3. **System Identity Through Accent Pairing** — 不同系統用不同配色組合建立識別
-4. **Chinese Typography First** — 所有介面使用 Noto Sans TC
+4. **Chinese Typography First** — 英文、數字用 Inter，中文用 Noto Sans TC
 5. **Structural Depth, Not Decoration** — 層次感靠陰影與留白，不靠裝飾
 
 ---
@@ -44,7 +44,7 @@
 #FFCE00  Yellow    輔助標記（folder、highlight）
 #8EB9C9  Lt.Blue   圖表、說明性區塊
 #FAE0B8  Beige     暖色說明區塊背景
-#0076A9  Cyan      深色背景上的連結
+#0076A9  Cyan      白 / 淺色背景上的連結
 ```
 
 ---
@@ -66,7 +66,7 @@ Hero       #000000    只在 Hero 區塊使用
 
 ## 字型系統
 
-**Font:** `"Noto Sans TC"` — 繁體中文優先，禁止 Arial / Helvetica
+**Font:** `"Inter", "Noto Sans TC", system-ui, sans-serif` — 英文、數字用 Inter，中文用 Noto Sans TC，禁止 Arial / Helvetica
 
 | 用途 | Class |
 |---|---|
@@ -92,13 +92,13 @@ Hero       #000000    只在 Hero 區塊使用
 ## 元件規則摘要
 
 **按鈕**
-- 主要 CTA：`bg-[#FF5000] rounded-full font-bold`
+- 主要 CTA：`bg-[#FF5000] text-white text-xl rounded-full font-bold`（橘底白字只限 20px 以上粗體）
 - 次要 CTA：`bg-[#060E9F] rounded-full font-bold`
 - Ghost：`text-[#6B7280] hover:text-[#1A1A1A]`
 
 **卡片**
 - `bg-white rounded-2xl border border-[#E5E7EB] shadow-sm`
-- hover：`shadow-md scale-105 transition-all`
+- hover：`shadow-md -translate-y-0.5 transition-all`（不用 scale）
 
 **Badge**
 - `bg-[#F0F3F7] text-[#060E9F] rounded-lg text-[10px] font-bold uppercase tracking-widest`
@@ -127,7 +127,7 @@ Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 | `rounded-full` 用在矩形容器 | `rounded-xl / rounded-2xl` |
 | 多個橘色 CTA 同頁 | 一個橘色，其他用藍色 / ghost |
 | Hero 以外的 `bg-black` | 深色圖片 + 35% 遮罩 |
-| `font-family: Arial` | `"Noto Sans TC"` |
+| `font-family: Arial` | `"Inter", "Noto Sans TC", system-ui, sans-serif` |
 
 ---
 
@@ -136,11 +136,12 @@ Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 - [ ] 頁面背景是 `#F7F9FC`
 - [ ] 只有一個元素使用 `#FF5000`
 - [ ] 沒有任何 `bg-gradient-*`
-- [ ] 字型包含 `"Noto Sans TC"`
+- [ ] 字型堆疊是 `"Inter", "Noto Sans TC", system-ui, sans-serif`
 - [ ] 沒有 Tailwind 預設 `blue-500` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
 - [ ] CTA 按鈕是 `rounded-full`；容器、卡片是 `rounded-xl`
-- [ ] Hover 有視覺回饋（scale / color / shadow）
+- [ ] Hover 有視覺回饋（color / shadow / 上移 2px；列表與卡片不用 scale）
+- [ ] 文字對比、鍵盤焦點、四種寬度、游標、減少動態（完整清單見 `SKILL.md`）
 
 ---
 

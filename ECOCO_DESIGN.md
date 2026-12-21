@@ -3,7 +3,7 @@
 > ⚠️ **已升級為完整 Design Skill 架構。**
 > 新版入口：**`SKILL.md`**（支援 Web / 簡報 / 行銷素材 / Email / 文件多種 surface）
 >
-> 此檔案保留作為 Web UI 的快速參考。完整規則見：
+> 此檔案保留作為 Web UI 的快速參考，**與新版衝突時一律以 `SKILL.md` 與 `references/` 為準**。完整規則見：
 > - `SKILL.md` — 主入口 + Anti-Patterns
 > - `references/brand-core.md` — 完整 Token 定義
 > - `references/components.md` — 元件規則
@@ -36,7 +36,7 @@ ecoco 的視覺語言是「**現代環保科技品牌**」— 乾淨、大膽、
 --color-ecoco-yellow:     #FFCE00   → 輔助標記（如 folder icon、highlight）
 --color-ecoco-light-blue: #8EB9C9   → 圖表、說明性區塊
 --color-ecoco-beige:      #FAE0B8   → 暖色說明區塊背景
---color-ecoco-cyan:       #0076A9   → 深色背景上的連結、輔助操作
+--color-ecoco-cyan:       #0076A9   → 白 / 淺色背景上的連結、輔助操作（深色底上不可當文字）
 ```
 
 ### Semantic Colors（語意色）
@@ -49,12 +49,12 @@ Hero:                #000000   → Hero 區塊全黑底
 Text (primary):      #1A1A1A   → 所有主要內文
 Text (secondary):    #4B5563   → 說明文字
 Text (muted):        #6B7280   → 標籤、次要標題
-Text (placeholder):  #9CA3AF   → Input placeholder
+Text (placeholder):  #6B7280   → Input placeholder（#9CA3AF 對比不足，已停用）
 
 Border (default):    #E5E7EB
 Border (inner):      #F0F3F7   → 元件內部分隔線
 
-Status (success):    green-500 (#22C55E)
+Status (success):    green-700 (#15803D)
 Status (error/lock): red-600 (#DC2626)  → 受限資源
 Status (info):       #060E9F (ecoco-blue)
 ```
@@ -71,9 +71,9 @@ Status (info):       #060E9F (ecoco-blue)
 
 ### Font Family
 ```
-Primary: "Noto Sans TC", "system-ui", sans-serif
+Primary: "Inter", "Noto Sans TC", system-ui, sans-serif
 ```
-繁體中文優先，所有介面文字均使用 Noto Sans TC。
+英文、數字用 Inter，中文用 Noto Sans TC。載入方式見 `references/brand-core.md`。
 
 ### Weight Hierarchy（字重階層）
 ```
@@ -108,17 +108,18 @@ Badge text:      text-[10px] / text-[13px] + font-bold + uppercase
 
 **Primary CTA（橘色）**
 ```
-bg-[#FF5000] text-white font-bold rounded-full
-px-5 py-2 (small) | py-3.5 px-4 (full-width)
+bg-[#FF5000] text-white text-xl font-bold rounded-full
+px-6 py-3 | py-3.5 px-4 (full-width)
 shadow-[0_4px_16px_rgba(255,80,0,0.3)]
-hover:bg-[#E64800] hover:scale-105 transition-all
+hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
+（橘底白字只限 20px 以上粗體；小按鈕改藍色 Secondary，見 references/components.md）
 ```
 
 **Secondary CTA（藍色）**
 ```
 bg-[#060E9F] text-white font-bold rounded-full
-hover:bg-[#FF5000] → hover 時切換為橘色
-shadow-lg transition-all hover:-translate-y-0.5
+hover:bg-[#050B7F]（hover 加深同色，不切換成橘色）
+shadow-sm transition-colors
 ```
 
 **Ghost / Utility Button**
@@ -129,7 +130,7 @@ hover:bg-[#F0F3F7] rounded-full transition-colors
 
 **Disabled / Done State**
 ```
-bg-green-500 cursor-default text-white rounded-full
+bg-green-700 cursor-default text-white rounded-full
 ```
 
 **Danger（受限資源）**
@@ -143,8 +144,8 @@ bg-red-600 hover:bg-red-700 text-white rounded-full
 形狀: rounded-[40px] (collapsed) → rounded-[24px] (expanded)
 背景: bg-white shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]
 內距: px-6 py-3 md:py-4
-input: text-lg font-bold bg-transparent outline-none
-placeholder: text-[#9CA3AF]
+input: text-lg font-bold bg-transparent outline-none（外框加 focus-within:ring-2 focus-within:ring-[#060E9F] focus-within:ring-offset-2）
+placeholder: text-[#6B7280]
 ```
 
 ### Cards（素材卡片）
@@ -153,7 +154,7 @@ placeholder: text-[#9CA3AF]
 圓角: rounded-2xl 或 rounded-xl
 邊框: border border-[#E5E7EB]
 陰影: shadow-sm → hover:shadow-md
-Hover: scale-105 transition-all duration-200
+Hover: -translate-y-0.5 transition-all duration-200（不用 scale）
 ```
 
 ### Badges / Tags
@@ -161,9 +162,9 @@ Hover: scale-105 transition-all duration-200
 Category badge:  bg-[#F0F3F7] text-[#060E9F] rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest
 Format badge:    bg-[#F0F3F7] text-[#1A1A1A] rounded px-2 py-0.5 text-xs font-black uppercase
 Hashtag:         bg-[#F7F9FC] border border-[#E5E7EB] text-[#6B7280] rounded text-[10px] font-bold
-Campaign badge:  bg-orange-50 text-[#FF5000] border border-orange-200 rounded-lg
+Campaign badge:  bg-orange-50 text-[#1A1A1A] border border-[#FF5000] rounded-lg
 Usage scenario:  bg-blue-50 text-[#060E9F] border border-blue-100 rounded-lg
-Restricted:      bg-red-50 text-red-600 rounded-lg
+Restricted:      bg-red-50 text-red-700 rounded-lg
 ```
 
 ### Sidebar / Panel
@@ -256,14 +257,14 @@ Hero 遮罩層級：
 - **不要用 Tailwind 預設藍色 (blue-500/600)** — 永遠用 `#060E9F` (ecoco-blue)
 - **不要用 Tailwind 預設橘色 (orange-500)** — 永遠用 `#FF5000` (ecoco-orange)
 - **不要在 Hero 以外使用全黑背景**
-- **不要省略繁體中文字型** — font-family 必須包含 "Noto Sans TC"
+- **不要省略字型** — font-family 必須是 "Inter", "Noto Sans TC", system-ui, sans-serif
 - **不要用 Arial / Helvetica** 作為中文字型
 
 ### 設計守則
 - 按鈕 CTA 一律 `rounded-full`；容器、卡片、badge 用 `rounded-xl` 或 `rounded-lg`
 - 只有一個「最重要的行動」會用橘色，其他次要行動用藍色或 ghost 樣式
 - 微標籤文字（10px）加 `uppercase + tracking-widest` 增強可讀性
-- Hover 狀態必須有回饋：scale、color change、或 shadow change，至少一種
+- Hover 狀態必須有回饋：color / shadow / 上移 2px，至少一種；列表與卡片不用 scale
 - 圖示使用 Lucide React，大小通常 `w-4 h-4` 到 `w-5 h-5`
 
 ---
@@ -291,7 +292,7 @@ xl:  1280px → 卡片 4 欄
 ### 快速啟動 Prompt
 ```
 請依照 ECOCO_DESIGN.md 建構 UI。
-背景色 #F7F9FC，主色 #FF5000（橘），次色 #060E9F（藍），字型 Noto Sans TC。
+背景色 #F7F9FC，主色 #FF5000（橘），次色 #060E9F（藍），字型 Inter + Noto Sans TC。
 標題 font-black，按鈕 rounded-full，卡片 rounded-2xl bg-white border border-[#E5E7EB]。
 ```
 
@@ -300,9 +301,9 @@ xl:  1280px → 卡片 4 欄
 使用 ECOCO_DESIGN.md 的設計規範建立 [頁面描述]。
 - 頁面背景: bg-[#F7F9FC]
 - Header: sticky, bg-white, border-b border-[#E5E7EB], h-16
-- 主要 CTA 按鈕: bg-[#FF5000] text-white rounded-full font-bold
+- 主要 CTA 按鈕: bg-[#FF5000] text-white text-xl rounded-full font-bold
 - 次要 CTA 按鈕: bg-[#060E9F] text-white rounded-full font-bold
-- 所有文字: font-family "Noto Sans TC"
+- 所有文字: font-family "Inter", "Noto Sans TC", system-ui, sans-serif
 - 不要使用任何漸層色
 ```
 
@@ -310,7 +311,7 @@ xl:  1280px → 卡片 4 欄
 ```
 依照 ECOCO_DESIGN.md 建立卡片元件：
 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm
-hover:shadow-md hover:scale-105 transition-all duration-200
+hover:shadow-md hover:-translate-y-0.5 transition-all duration-200
 標題: font-black text-[#1A1A1A]
 說明: text-sm text-[#4B5563] font-medium
 ```
@@ -320,7 +321,7 @@ hover:shadow-md hover:scale-105 transition-all duration-200
 依照 ECOCO_DESIGN.md 建立表單：
 背景遮罩: bg-[#1A1A1A]/20 backdrop-blur-sm
 卡片: bg-white rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
-Submit 按鈕: bg-[#FF5000] text-white rounded-full font-bold shadow-[0_4px_16px_rgba(255,80,0,0.3)]
+Submit 按鈕: bg-[#FF5000] text-white text-xl rounded-full font-bold shadow-[0_4px_16px_rgba(255,80,0,0.3)]
 Cancel 按鈕: ghost style, text-[#6B7280] hover:text-[#1A1A1A]
 ```
 
