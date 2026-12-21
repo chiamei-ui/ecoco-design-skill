@@ -45,13 +45,18 @@ CSS 的 `:first-child` / `:last-child` 只算元素、不算裸文字；文字�
 
 ## CSS 寫法
 
-`--focus` 換成品牌 skill 規定的焦點色；深色底上換成白色。
+`--focus` 是**必填**：由各品牌 skill 提供焦點色（本檔不寫色碼）：
+- `ecoco-design`：值寫在 [`../components.md`](../components.md)「焦點、游標、減少動態」
+- `bianlijia-design`：值寫在 [`../../../bianlijia-design/references/components.md`](../../../bianlijia-design/references/components.md)「焦點色」
+
+深色或彩色底上改成白色。下面的 `var(--focus, currentColor)` 是保險：忘了設 `--focus` 時退回文字色，焦點框不會消失，但顏色不對，仍要補上品牌焦點色。
 
 ```css
 .pill {
   --h: 40px;     /* 按鈕高 */
   --icon: 20px;  /* 圖示尺寸 */
   --px: 20px;    /* 原本的左右留白 */
+  /* --focus: 必填，在品牌 skill 的樣式裡設成該品牌的焦點色 */
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -62,7 +67,7 @@ CSS 的 `:first-child` / `:last-child` 只算元素、不算裸文字；文字�
 }
 /* 鍵盤焦點：膠囊外圍留 2px 底色再畫 2px 焦點色 */
 .pill:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--focus, currentColor);
   outline-offset: 2px;
 }
 /* 圖示側：讓圖示落在半圓圓心 */
