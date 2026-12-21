@@ -85,6 +85,17 @@ motion-reduce:transition-none motion-reduce:hover:translate-y-0
 
 純圖示的膠囊按鈕兩側都用圖示側公式，結果就是正圓。
 
+**HTML 結構（必守）：** 圖示加 `class="icon"`，文字**一定要包在 `<span class="label">` 裡**。
+CSS 的 `:first-child` / `:last-child` 只算元素、不算裸文字；文字沒包起來時，按鈕裡唯一的元素是圖示，它同時是 first-child 和 last-child，兩側都會套圖示側公式，文字側只剩 10px。
+```html
+<!-- 左圖示 -->
+<button class="pill"><svg class="icon" aria-hidden="true">…</svg><span class="label">下載報告</span></button>
+<!-- 右圖示 -->
+<button class="pill"><span class="label">下一步</span><svg class="icon" aria-hidden="true">…</svg></button>
+<!-- 純文字（兩側都套文字側公式） -->
+<button class="pill"><span class="label">送出</span></button>
+```
+
 **CSS 寫法：**
 ```css
 .pill {
@@ -198,6 +209,7 @@ Logo image + border-l-2 border-[#E5E7EB] pl-3 ml-3
 ```
 text-sm font-bold text-[#6B7280]
 hover:text-[#1A1A1A] hover:bg-[#F0F3F7] rounded-full px-3 py-1.5
+cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2
 Active: text-[#1A1A1A] bg-[#F0F3F7]
 ```
 
@@ -210,6 +222,8 @@ Active: text-[#1A1A1A] bg-[#F0F3F7]
 寬度:     w-60（含文字）| w-16（icon rail）
 項目:     flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[#4B5563]
 Hover:    hover:bg-[#F0F3F7] hover:text-[#1A1A1A]
+游標焦點: cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#060E9F]
+          （側欄項目貼齊容器邊緣，用 ring-inset 把焦點框畫在項目內側，不會被側欄裁掉）
 Active:   bg-[#F0F3F7] text-[#1A1A1A] font-semibold
           + 左側 3px 色條（relative + before:absolute before:left-0 before:inset-y-1.5
             before:w-[3px] before:rounded-full before:bg-[#060E9F]）
@@ -320,7 +334,9 @@ Label: text-[10px] font-bold uppercase tracking-widest text-[#6B7280] mb-1.5
 Input: 
   bg-white border border-[#E5E7EB] rounded-xl px-4 py-2.5
   text-sm font-medium text-[#1A1A1A]
-  focus:border-[#FF5000] focus:outline-none focus:ring-2 focus:ring-[#FF5000]/20
+  focus-visible:border-[#060E9F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#060E9F]
+  （焦點框 #060E9F 對白底 13.37:1、對 #F7F9FC 12.67:1，達非文字 3:1；不用橘色，橘色保留給全頁唯一主 CTA。
+    文字輸入框用滑鼠點擊時瀏覽器也會觸發 focus-visible，所以滑鼠與鍵盤都看得到）
   placeholder: text-[#6B7280]
 Textarea: 同 Input，加 resize-none min-h-[100px]
 Select: 同 Input，加 appearance-none

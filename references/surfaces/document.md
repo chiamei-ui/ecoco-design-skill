@@ -64,7 +64,7 @@ Code block:  bg-[#F7F9FC]
 資訊（Info）:  bg-blue-50, border-l-4 border-[#060E9F], text-[#060E9F]
 警示（Note）:  bg-orange-50, border-l-4 border-[#FF5000], text-[#1A1A1A]（橘字在 orange-50 上只有 3.09:1）
 危險（Warn）:  bg-red-50, border-l-4 border-red-600, text-red-700（red-600 在 red-50 上只有 4.41:1）
-成功（Done）:  bg-green-50, border-l-4 border-green-500, text-green-700
+成功（Done）:  bg-green-50, border-l-4 border-green-700, text-green-700
 ```
 
 ### 表格
