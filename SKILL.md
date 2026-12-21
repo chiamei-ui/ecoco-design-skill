@@ -113,6 +113,7 @@ Cyan:       #0076A9   → 深色背景上的連結
 - [ ] 沒有使用 Tailwind 預設 `blue-500/600` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
 - [ ] 所有按鈕 CTA 是 `rounded-full`；容器、卡片是 `rounded-xl / rounded-2xl`
+- [ ] 膠囊按鈕有圖示時，圖示側與文字側留白照 `references/components.md`「膠囊按鈕的圖示與文字留白」的公式算，不是左右等寬
 - [ ] Hover 有視覺回饋（color / shadow / 上移 2px，至少一種；列表與卡片不用 scale）
 - [ ] 品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）
 - [ ] 瞇眼看截圖，畫面主體是中性色，第一眼落在最重要的一個元素

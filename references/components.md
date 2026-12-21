@@ -38,6 +38,61 @@ bg-green-500 cursor-default text-white rounded-full
 bg-red-600 hover:bg-red-700 text-white rounded-full
 ```
 
+### 膠囊按鈕的圖示與文字留白（Pill Padding）
+
+**適用情境：** 只限兩端全圓的膠囊按鈕（`rounded-full`，圓角半徑 = 按鈕高的一半）。ECOCO 的按鈕 CTA 都是 `rounded-full`，所以只要按鈕裡有圖示，或很在意文字離邊的距離，就要套這個公式。一般圓角按鈕（`rounded-lg` 等）不用。
+
+**為什麼：** 膠囊的兩端是半圓，上下沒有邊。左右照方形按鈕留一樣的 padding 會出兩個問題：
+1. 圖示不在半圓的圓心上，看起來偏 8–10px。
+2. 半圓切掉了文字旁的角落，文字看起來比 padding 寫的更貼邊。
+
+**公式**（H = 按鈕高、r = H / 2、icon = 圖示尺寸、px = 原本的左右留白）：
+
+| 位置 | 留白 | 說明 |
+|---|---|---|
+| 圖示側 | `(H − icon) / 2` | 圖示上下左右離邊一樣遠，落在半圓圓心上 |
+| 文字側 | `px + r × (1 − π/4)` ≈ `px + r × 0.2146` | 把兩個圓角切掉的面積平均攤在按鈕高上，補回去 |
+
+> 文字側的通式是 `r² × (1 − π/4) / R`（R = 按鈕高的一半），膠囊按鈕 r = R，化簡成 `r × (1 − π/4)`。分母是**半高**不是整個按鈕高，網路上的二手轉述有寫錯的。
+
+**ECOCO 常用尺寸範例：**
+
+| 按鈕高 | 圖示 | 原本左右留白 | 圖示側留白 | 文字側留白 |
+|---|---|---|---|---|
+| 40px（`h-10`） | 20px | 20px（`px-5`） | (40 − 20) / 2 = **10px** | 20 + 20 × 0.2146 = 24.29 ≈ **24px** |
+| 48px（`h-12`） | 24px | 24px（`px-6`） | (48 − 24) / 2 = **12px** | 24 + 24 × 0.2146 = 29.15 ≈ **29px** |
+
+純圖示的膠囊按鈕兩側都用圖示側公式，結果就是正圓。
+
+**CSS 寫法：**
+```css
+.pill {
+  --h: 40px;     /* 按鈕高 */
+  --icon: 20px;  /* 圖示尺寸 */
+  --px: 20px;    /* 原本的左右留白 */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h);
+  padding-inline: var(--px);
+  border-radius: 9999px;
+}
+/* 圖示側：讓圖示落在半圓圓心 */
+.pill:has(> .icon:first-child) { padding-inline-start: calc((var(--h) - var(--icon)) / 2); }
+.pill:has(> .icon:last-child)  { padding-inline-end:   calc((var(--h) - var(--icon)) / 2); }
+/* 文字側：補回半圓切掉的寬度 r × (1 − π/4)，0.2146 = 1 − π/4 */
+.pill > .label:first-child { margin-inline-start: calc(var(--h) / 2 * 0.2146); }
+.pill > .label:last-child  { margin-inline-end:   calc(var(--h) / 2 * 0.2146); }
+```
+Tailwind 直接寫算好的數字，例如 40px 高、左側 20px 圖示：`h-10 pl-[10px] pr-6 gap-2 rounded-full`。
+
+**中文字要看畫面微調：** 日文字已知會比按鈕的垂直中線偏上；中文字有沒有同樣現象還沒驗證。做完要截圖實際看一次，偏了再用 `padding-top` 或 `line-height` 微調。
+
+**來源：**
+- Diego Haz（Ariakit 作者）原文（公式在影片裡）：https://x.com/diegohaz/status/2126399656791822658
+- Ariakit 實作（公式與註解以這份程式為準）：https://github.com/ariakit/ariakit/blob/a456444ebfca400daee2e4d5a0a27c3e773cf0f0/packages/ariakit-ui/src/styles/slot-frame.css#L190-L202 ，相關 PR：https://github.com/ariakit/ariakit/pull/8601
+- 起因（hiromi maeo 影片的中文轉述）：https://www.threads.com/@bing_sunzhi/post/DhJrt7wTUNA
+
 ---
 
 ## Input / Search Bar
