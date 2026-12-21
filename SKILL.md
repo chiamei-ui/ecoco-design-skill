@@ -87,7 +87,8 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - `references/components.md` → 元件樣式規則
 - `references/system-variants.md` → 如何讓不同系統有各自識別
 - `assets/catalog.md` → 需要使用 logo、圖形素材或 IP 角色時
-- `references/shared/` → 品牌無關的共用細節（對比門檻、鍵盤焦點、游標、減少動態、膠囊按鈕留白、四種寬度、既有專案流程、出稿共用檢查）。這個資料夾也被 `bianlijia-design`（台塑便利家）引用，**改它兩個品牌同時生效**，規則見 `references/shared/README.md`
+- `references/shared/attention-hierarchy.md` → **所有設計必讀**：每個畫面重點最多 3 個、資訊分三層、照使用者工作流排版（品牌無關，兩個品牌共用）
+- `references/shared/` → 品牌無關的共用細節（注意力與資訊分層、對比門檻、鍵盤焦點、游標、減少動態、膠囊按鈕留白、四種寬度、既有專案流程、出稿共用檢查）。這個資料夾也被 `bianlijia-design`（台塑便利家）引用，**改它兩個品牌同時生效**，規則見 `references/shared/README.md`
 
 ---
 
@@ -97,7 +98,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 **改既有專案**（不是從零做）時，改走 `references/shared/existing-project.md` 的流程（ECOCO 對應檔案見 `references/prompting.md`「套用到既有專案」）：先盤點框架、元件與主題變數，只換 token，分批改、每批檢查。
 
 **快速版：**
-1. 確認 surface type → 載入對應 surface reference
+1. 確認 surface type → 載入對應 surface reference；先寫下這個畫面的主要任務、步驟順序與最多 3 個重點（`references/shared/attention-hierarchy.md`）
 2. 確認 system variant → 設定該系統的 accent pairing
 3. 套用 brand tokens（colors、type、spacing）
 4. 建構元件，依 `references/components.md` 規則
@@ -120,7 +121,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - [ ] 深色 / 彩色底上的 logo 是 `assets/logo/white/` 純白版，沒有白色底板
 - [ ] **文字對比（ECOCO 色）**：橘底 `#FF5000` 白字只有 3.28:1，只能用在 `text-xl`（20px）以上粗體；常用組合的實算值見 `references/brand-core.md`「Contrast」
 - [ ] **焦點色**：焦點框用 `#060E9F`（`focus-visible:ring-[#060E9F]`）；深色 / 藍 / 橘底上改白色 ring
-- [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、瞇眼與灰階測試）
+- [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、瞇眼與灰階測試、注意力與工作流）
 
 ---
 

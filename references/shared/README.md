@@ -22,6 +22,7 @@
 | `pill-padding.md` | 膠囊按鈕的圖示與文字留白公式、HTML 結構、CSS |
 | `responsive-check.md` | 出稿前的四種寬度檢查 |
 | `existing-project.md` | 把品牌規範套到既有專案的流程 |
+| `attention-hierarchy.md` | 注意力上限（每個畫面重點最多 3 個）、資訊三層、照工作流排版，以及各 surface 的應用 |
 | `pre-ship-checklist.md` | 出稿檢查的共用項目（各品牌 skill 另有品牌專屬項目） |
 
 ## 維護規則
