@@ -16,11 +16,8 @@ motion-reduce:transition-none motion-reduce:hover:translate-y-0
 ```
 **使用限制：每個畫面只能有一個 Primary CTA。**
 
-**字級限制（對比）：** 白字在 `#FF5000` 上只有 **3.28:1**（hover `#E64800` 為 3.97:1），只達 WCAG「大字」的 3:1 門檻。大字的定義是 ≥ 24px，或 ≥ 18.67px（14pt）粗體，所以橘底白字**只能用 `text-xl`（20px）以上 + `font-bold`**。`text-lg` 是 18px，差一點不夠，不能用。
-
-**小按鈕（`text-sm` / `text-base` / `text-lg`）不可用橘底白字**，二選一：
-1. 改用藍色 Secondary CTA（白字 13.37:1）。**優先用這個。**
-2. 一定要橘色時：`bg-[#FF5000] text-[#1A1A1A] font-bold`（5.30:1）。hover **不可**加深底色（深字在 `#E64800` 上只有 4.39:1），改用 `hover:shadow-md hover:-translate-y-0.5`。
+**橘底一律白字（品牌決定，2026-12-23）：** `#FF5000` 底上的文字**不分字級一律 `text-white`**，小按鈕（`text-sm` / `text-base` / `text-lg`）也一樣；不要改用深色字。
+白字在 `#FF5000` 上是 3.28:1（hover `#E64800` 為 3.97:1），未達一般文字 4.5:1；這是品牌決定的例外，優先於 `references/shared/accessibility.md` 的通用對比門檻，出稿檢查不因此擋下。
 
 ### Secondary CTA（藍色）
 ```
@@ -66,7 +63,7 @@ ECOCO 的按鈕 CTA 都是 `rounded-full`，所以只要按鈕裡有圖示，或
 **公式、40 / 48px 範例、HTML 結構（文字必包 `<span class="label">`）、CSS 寫法與來源**見 `references/shared/pill-padding.md`。ECOCO 的值：
 - CSS 的 `--focus` 用 `#060E9F`；深色底上用 `#FFFFFF`。
 - Tailwind 範例（40px 高、左側 20px 圖示）：`h-10 pl-[10px] pr-6 gap-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2`。
-- 膠囊按鈕的配色仍照上面各按鈕的字級與對比規則：40px 高的膠囊通常是 `text-sm` / `text-base`，**不可用橘底白字**。
+- 膠囊按鈕的配色照上面各按鈕的規則：橘底膠囊不分字級一律白字（品牌決定，見 Primary CTA）。
 
 ---
 

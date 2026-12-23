@@ -3,7 +3,7 @@
 > 品牌無關。讀這份的 skill：`ecoco-design`、`bianlijia-design`（見 `README.md`）。
 > 每個品牌 skill 的 SKILL.md 另有品牌專屬項目（色彩面積、主按鈕色、Logo 版本等），兩份都要勾。
 
-- [ ] **文字對比**：一般文字 ≥ 4.5:1，大字（≥ 24px，或 ≥ 18.67px 粗體）≥ 3:1，焦點框與圖示 ≥ 3:1。數字照 `accessibility.md` 第 1 節的公式實算，不靠目測。
+- [ ] **文字對比**：一般文字 ≥ 4.5:1，大字（≥ 24px，或 ≥ 18.67px 粗體）≥ 3:1，焦點框與圖示 ≥ 3:1。數字照 `accessibility.md` 第 1 節的公式實算，不靠目測。品牌檔另有規定時以品牌檔為準。
 - [ ] **鍵盤焦點**：用 Tab 走一遍，每個可點元素都看得到焦點框（`focus-visible:ring-*`）；寫了 `outline-none` 就一定要有替代的 ring（`accessibility.md` 第 2 節）。
 - [ ] **四種寬度**（網頁類 surface）：375 / 768 / 1024 / 1440px 各截一張圖，沒有跑版、橫向捲動或文字被截斷（`responsive-check.md`）。
 - [ ] **游標**：按鈕、可點卡片、可點列表列都有 `cursor-pointer`；停用狀態用 `cursor-not-allowed` 或 `cursor-default`（`accessibility.md` 第 3 節）。

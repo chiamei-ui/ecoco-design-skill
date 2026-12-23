@@ -162,7 +162,8 @@ ecoco-design/
 
 ## 版本
 
-目前版本：**v2.1**（新增品味規則 taste.md、純白 logo）
+目前版本：**v2.2**（2026-12-23 品牌決定：橘底一律白字，不分字級）
+v2.1：新增品味規則 taste.md、純白 logo
 v2.0：多 surface 架構 + 品牌素材 catalog
 前版：ECOCO_DESIGN.md（v1.0，僅 Web UI）
 

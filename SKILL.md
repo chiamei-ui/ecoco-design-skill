@@ -119,7 +119,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - [ ] 品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）
 - [ ] 瞇眼看截圖，畫面主體是中性色，第一眼落在最重要的一個元素
 - [ ] 深色 / 彩色底上的 logo 是 `assets/logo/white/` 純白版，沒有白色底板
-- [ ] **文字對比（ECOCO 色）**：橘底 `#FF5000` 白字只有 3.28:1，只能用在 `text-xl`（20px）以上粗體；常用組合的實算值見 `references/brand-core.md`「Contrast」
+- [ ] **文字對比（ECOCO 色）**：橘底 `#FF5000` **一律白字，不分字級**（品牌決定，優先於共用檢查的對比門檻；白字 3.28:1 不因此擋下）；其他常用組合的實算值見 `references/brand-core.md`「Contrast」
 - [ ] **焦點色**：焦點框用 `#060E9F`（`focus-visible:ring-[#060E9F]`）；深色 / 藍 / 橘底上改白色 ring
 - [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、瞇眼與灰階測試、注意力與工作流）
 
@@ -142,7 +142,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 | 列表標題全部藍色 | `#1A1A1A` semibold，hover 才變化 |
 | 深色底 + 白色方塊 + 彩色 logo | 直接放純白版 logo |
 | `filter: invert(1)` 把 logo 轉白 | 用 `assets/logo/white/*-white.svg` |
-| 小按鈕（`text-sm` / `text-base`）橘底白字 | 改藍色 Secondary，或橘底 + `text-[#1A1A1A]` |
+| 橘底配深色字（`bg-[#FF5000] text-[#1A1A1A]`） | 橘底一律 `text-white`，不分字級 |
 | 深色底上用 `#0076A9` 青藍當連結文字 | `text-white underline` |
 | 文字用 `#9CA3AF`（2.54:1） | 輔助文字最淺用 `#6B7280` |
 | `outline-none` 卻沒有焦點樣式 | 加 `focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2` |

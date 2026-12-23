@@ -127,7 +127,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 - System variant: [選擇系統]
 - 頁面背景: #F7F9FC
 - Header: sticky bg-white border-b border-[#E5E7EB] h-16
-- 主 CTA: bg-[#FF5000]（或依 variant）text-white text-xl rounded-full font-bold（橘底白字只限 20px 以上粗體）
+- 主 CTA: bg-[#FF5000]（或依 variant）text-white text-xl rounded-full font-bold（橘底一律白字，不分字級）
 - 字型: "Inter", "Noto Sans TC", system-ui, sans-serif
 - 禁止漸層色
 - 卡片: rounded-2xl bg-white border border-[#E5E7EB] shadow-sm
@@ -177,7 +177,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 | 多個橘色 CTA | 其他按鈕改 Secondary（藍色）或 Ghost |
 | Hero 外的黑色背景 | 改用深色圖片 + 遮罩，或改用 `#1A1A1A` 深灰 |
 | 忘記 Inter / Noto Sans TC | 照 `references/brand-core.md`「載入方式」補 `<link>` 與 `font-family` |
-| 小按鈕橘底白字 | 改藍色 Secondary，或橘底 + `text-[#1A1A1A]` |
+| 橘底配深色字 | 橘底一律 `text-white`，不分字級 |
 | 文字用 `#9CA3AF` | 改 `#6B7280` |
 | 按鈕沒有焦點樣式 | 加 `focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2` |
 | `rounded-full` 用在大容器 | 換成 `rounded-xl` / `rounded-2xl` |

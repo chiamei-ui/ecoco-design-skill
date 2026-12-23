@@ -80,7 +80,7 @@ CSS 的 `:first-child` / `:last-child` 只算元素、不算裸文字；文字�
 
 Tailwind 直接寫算好的數字，例如 40px 高、左側 20px 圖示：`h-10 pl-[10px] pr-6 gap-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[焦點色] focus-visible:ring-offset-2`。
 
-焦點用 `outline` + `outline-offset`（或 Tailwind 的 `ring` + `ring-offset`）都會沿著 `border-radius` 畫成膠囊形，不會影響上面算好的留白。40px 高的膠囊通常是 `text-sm` / `text-base`，屬於一般文字，配色要達 4.5:1（見 `accessibility.md`）。
+焦點用 `outline` + `outline-offset`（或 Tailwind 的 `ring` + `ring-offset`）都會沿著 `border-radius` 畫成膠囊形，不會影響上面算好的留白。40px 高的膠囊通常是 `text-sm` / `text-base`，屬於一般文字，配色要達 4.5:1（見 `accessibility.md`；品牌檔另有規定時以品牌檔為準）。
 
 **中文字要看畫面微調：** 日文字已知會比按鈕的垂直中線偏上；中文字有沒有同樣現象還沒驗證。做完要截圖實際看一次，偏了再用 `padding-top` 或 `line-height` 微調。
 

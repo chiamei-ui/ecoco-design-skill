@@ -112,7 +112,7 @@ bg-[#FF5000] text-white text-xl font-bold rounded-full
 px-6 py-3 | py-3.5 px-4 (full-width)
 shadow-[0_4px_16px_rgba(255,80,0,0.3)]
 hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
-（橘底白字只限 20px 以上粗體；小按鈕改藍色 Secondary，見 references/components.md）
+（橘底一律白字，不分字級；品牌決定，見 references/components.md）
 ```
 
 **Secondary CTA（藍色）**

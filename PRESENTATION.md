@@ -92,7 +92,7 @@ Hero       #000000    只在 Hero 區塊使用
 ## 元件規則摘要
 
 **按鈕**
-- 主要 CTA：`bg-[#FF5000] text-white text-xl rounded-full font-bold`（橘底白字只限 20px 以上粗體）
+- 主要 CTA：`bg-[#FF5000] text-white text-xl rounded-full font-bold`（橘底一律白字，不分字級）
 - 次要 CTA：`bg-[#060E9F] rounded-full font-bold`
 - Ghost：`text-[#6B7280] hover:text-[#1A1A1A]`
 
