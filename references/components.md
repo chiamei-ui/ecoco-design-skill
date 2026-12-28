@@ -164,7 +164,7 @@ Active:   bg-[#E5E7EB] text-[#1A1A1A] font-semibold，圖示變色；不加側�
 Icon:     w-5 h-5 text-[#6B7280]；active 時 text-[#060E9F]
 （橘色不用在導覽，保留給全頁唯一主 CTA；Education 系統把藍換成 #0076A9）（消費者 App 的底部分頁例外，見 `system-variants.md`）
 分組標題: text-xs font-medium text-[#6B7280] px-3 mt-6 mb-1
-Logo:     淺色側欄用彩色 logo；深色側欄（bg-[#1A1A1A]）用 assets/logo/white/ 白色版
+Logo:     淺色側欄用彩色 logo；深色側欄（bg-[#1A1A1A]）用 assets/logo/white/ 純白版（無中文款）
 ```
 
 ---

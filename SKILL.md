@@ -57,8 +57,8 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 → 面積預算、導覽寫法、AI 味清單詳見 `references/taste.md`（**所有 UI 工作必讀**）
 
 ### 7. White Logo on Dark
-深色底、藍底、橘底、深色照片上 **一律用純白版 logo**（`assets/logo/white/`）。白、淺灰、米色、**黃底用彩色原版**。
-唯一例外：名片與回收機的黑底可以用「橘 eco＋白 co」雙色版，見 `references/taste.md` 第 6 節。
+黑、深灰、深藍素色底用 **「橘 eco＋白 co」雙色版**（`assets/logo/duo/`，2026 起以名片做法為準）；橘底、深色照片用 **純白版**（`assets/logo/white/`）。白、淺灰、米色、**黃底用彩色原版**。
+雙色版只有含中文的一款；需要無中文、圖示款或尺寸太小時用純白版，見 `references/taste.md` 第 6 節。
 禁止「深色底 + 白色方塊底板 + 彩色 logo」，也禁止用 CSS filter 把 logo 轉白。
 
 ---
@@ -139,7 +139,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - [ ] 所有按鈕 CTA 是 `rounded-full`；容器、卡片是 `rounded-xl / rounded-2xl`
 - [ ] 網頁類：品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）；消費者 App 卡片頂端的細標題列不計
 - [ ] 瞇眼看截圖，第一眼落在最重要的一個元素；網頁類的畫面主體是中性色
-- [ ] 深色、藍、橘底上的 logo 是 `assets/logo/white/` 純白版（名片與回收機黑底可用雙色版）；黃、米色底是彩色原版；沒有白色底板
+- [ ] 黑、深灰、深藍底上的 logo 是 `assets/logo/duo/` 雙色版（無中文款或小尺寸用純白版）；橘底、深色照片是 `assets/logo/white/` 純白版；黃、米色底是彩色原版；沒有白色底板
 - [ ] **文字對比（ECOCO 色）**：橘底 `#FF5000` **一律白字，不分字級**（品牌決定，優先於共用檢查的對比門檻；白字 3.28:1 不因此擋下）；其他常用組合的實算值見 `references/brand-core.md`「Contrast」
 - [ ] **焦點色**：焦點框用 `#060E9F`（`focus-visible:ring-[#060E9F]`）；深色 / 藍 / 橘底上改白色 ring
 - [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、瞇眼與灰階測試、注意力與工作流、克制與一致性）
@@ -163,8 +163,8 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 | 整條 `bg-[#060E9F]` 側欄 / header | 白或 `#F7F9FC` 底 + 細邊框；要深色用 `#1A1A1A` |
 | 導覽 active 用實心藍色大色塊 | 淺灰實心底 + 深色加粗字 + 圖示變色，不加側邊色條 |
 | 列表標題全部藍色 | `#1A1A1A` semibold，hover 才變化 |
-| 深色底 + 白色方塊 + 彩色 logo | 直接放純白版 logo |
-| `filter: invert(1)` 把 logo 轉白 | 用 `assets/logo/white/*-white.svg` |
+| 深色底 + 白色方塊 + 彩色 logo | 直接放雙色版或純白版 logo（見 `references/taste.md` 第 6 節） |
+| `filter: invert(1)` 把 logo 轉白 | 用 `assets/logo/duo/` 或 `assets/logo/white/` 的檔案 |
 | 橘底配深色字（`bg-[#FF5000] text-[#1A1A1A]`） | 橘底一律 `text-white`，不分字級 |
 | 深色底上用 `#0076A9` 青藍當連結文字 | `text-white underline` |
 | 文字用 `#9CA3AF`（2.54:1） | 輔助文字最淺用 `#6B7280` |

@@ -106,7 +106,8 @@ ecoco-design/
 ├── ECOCO_DESIGN.md              ← Web UI 快速參考（v1.0 舊版）
 ├── assets/
 │   ├── catalog.md               ← Logo 版本、輔助圖形、IP 角色選用指南
-│   └── logo/white/              ← 深色 / 彩色底專用純白 logo
+│   ├── logo/duo/                ← 黑、深灰、深藍底用雙色 logo（橘 eco＋白 co）
+│   └── logo/white/              ← 橘底、深色照片、小尺寸用純白 logo
 └── references/
     ├── taste.md                 ← 品味規則：色彩面積、導覽寫法、Logo 規則、AI 味清單（必讀）
     ├── brand-core.md            ← 品牌 token（顏色、字型、間距）

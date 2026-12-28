@@ -175,7 +175,7 @@ Floating button: z-30
 - **面積預算**：後台 / 工具畫面中性色 ≥ 90%，品牌深色（藍、青）≤ 5%，橘 ≤ 3%。
   `#060E9F` 不可作為側欄、header、頁面背景、實心 active 大色塊。
   介面需要深色區塊時用中性深色 `#1A1A1A` / `#14161F`。詳見 `taste.md`
-- 深色、藍、橘底上的 logo 用 `assets/logo/white/` 純白版；黃、米色底用彩色原版；例外見 `taste.md` 第 6 節
+- 黑、深灰、深藍底上的 logo 用 `assets/logo/duo/` 雙色版；橘底、深色照片用 `assets/logo/white/` 純白版；黃、米色底用彩色原版；細節見 `taste.md` 第 6 節
 
 ---
 
