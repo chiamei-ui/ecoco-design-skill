@@ -37,7 +37,7 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 禁止 Arial / Helvetica 作為中文字型。載入方式見 `references/brand-core.md` 的 Font Stack。
 
 ### 5. Structural Depth, Not Decoration
-層次感用陰影、留白、色塊分隔建立，不用裝飾線條或多餘圖形。
+層次感用陰影、留白、色塊分隔建立，不用裝飾線條或多餘圖形（品牌橫線除外，見 `references/taste.md` 第 7 節）。
 
 ### 6. Neutral First（中性色撐場面，品牌色當重點）
 後台 / 工具畫面 **≥ 90% 面積是中性色**（白、`#F7F9FC`、灰階），品牌色只點在重點上。
@@ -117,6 +117,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - [ ] 字型堆疊是 `"Inter", "Noto Sans TC", system-ui, sans-serif`，兩種字型都有載入
 - [ ] 沒有使用 Tailwind 預設 `blue-500/600` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
+- [ ] 按鈕是平面，沒有陰影
 - [ ] 所有按鈕 CTA 是 `rounded-full`；容器、卡片是 `rounded-xl / rounded-2xl`
 - [ ] 品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）
 - [ ] 瞇眼看截圖，畫面主體是中性色，第一眼落在最重要的一個元素

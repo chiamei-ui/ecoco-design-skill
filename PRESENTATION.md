@@ -101,7 +101,7 @@ Hero       #000000    只在 Hero 區塊使用
 - hover：`shadow-md -translate-y-0.5 transition-all`（不用 scale）
 
 **Badge**
-- `bg-[#F0F3F7] text-[#060E9F] rounded-lg text-[10px] font-bold uppercase tracking-widest`
+- `bg-[#F0F3F7] text-[#060E9F] rounded-lg text-[10px] font-bold`
 
 ---
 
@@ -112,7 +112,7 @@ Hero       #000000    只在 Hero 區塊使用
 卡片（hover） shadow-md
 Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 搜尋框        無陰影；手機搜尋彈窗 shadow-[0_10px_30px_rgba(0,0,0,0.16)]
-橘色 CTA 發光 shadow-[0_4px_16px_rgba(255,80,0,0.3)]
+按鈕          無陰影（平面）
 ```
 
 ---
@@ -140,7 +140,7 @@ Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 - [ ] 沒有 Tailwind 預設 `blue-500` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
 - [ ] CTA 按鈕是 `rounded-full`；容器、卡片是 `rounded-xl`
-- [ ] Hover 有視覺回饋（color / shadow / 上移 2px；列表與卡片不用 scale）
+- [ ] Hover 有視覺回饋（color / shadow（按鈕不用） / 上移 2px；列表與卡片不用 scale）
 - [ ] 文字對比、鍵盤焦點、四種寬度、游標、減少動態（完整清單見 `SKILL.md`）
 
 ---

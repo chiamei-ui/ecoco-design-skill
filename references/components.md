@@ -10,7 +10,7 @@
 ```
 bg-[#FF5000] text-white text-xl font-bold rounded-full
 px-6 py-3（標準）| py-3.5 px-4（full-width）
-shadow-[0_4px_16px_rgba(255,80,0,0.3)]
+（平面，不加陰影）
 hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
 motion-reduce:transition-none motion-reduce:hover:translate-y-0
 ```
@@ -22,7 +22,7 @@ motion-reduce:transition-none motion-reduce:hover:translate-y-0
 ### Secondary CTA（藍色）
 ```
 bg-[#060E9F] text-white font-bold rounded-full
-shadow-sm transition-colors
+transition-colors（平面，不加陰影）
 hover:bg-[#050B7F]（hover 加深同色，不切換成橘色）
 ```
 白字 13.37:1（hover 15.43:1），任何字級都可用。
@@ -113,11 +113,11 @@ p-5 space-y-2
 
 ## Badges / Tags
 
-> 下列 `uppercase tracking-widest` 只對英文有效；標籤是中文時去掉這兩個 class。
+> 標籤照原本大小寫寫，不加 `uppercase`，也不加寬字距（見 `references/shared/ui-restraint.md` 第 8 節）。
 
 ```
-Category badge:  bg-[#F0F3F7] text-[#060E9F] rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest
-Format badge:    bg-[#F0F3F7] text-[#1A1A1A] rounded px-2 py-0.5 text-xs font-black uppercase
+Category badge:  bg-[#F0F3F7] text-[#060E9F] rounded-lg px-2.5 py-1 text-[10px] font-bold
+Format badge:    bg-[#F0F3F7] text-[#1A1A1A] rounded px-2 py-0.5 text-xs font-black
 Hashtag:         bg-[#F7F9FC] border border-[#E5E7EB] text-[#6B7280] rounded text-[10px] font-bold
 Campaign badge:  bg-orange-50 text-[#1A1A1A] border border-[#FF5000] rounded-lg（橘字在 orange-50 上只有 3.09:1，橘色只留在邊框）
 Usage scenario:  bg-blue-50 text-[#060E9F] border border-blue-100 rounded-lg
@@ -242,7 +242,7 @@ Meta:     text-xs text-[#6B7280]（時間、編號）
 標準分隔線: border-t border-[#E5E7EB] my-8
 帶標題分隔: flex items-center gap-4
   <div class="h-px flex-1 bg-[#E5E7EB]" />
-  <span class="text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">標題</span>
+  <span class="text-[10px] font-bold text-[#6B7280]">標題</span>
   <div class="h-px flex-1 bg-[#E5E7EB]" />
 ```
 
@@ -253,7 +253,7 @@ Meta:     text-xs text-[#6B7280]（時間、編號）
 ```
 wrapper: overflow-hidden rounded-xl border border-[#E5E7EB]
 thead: bg-[#F0F3F7]
-  th: text-[10px] font-bold uppercase tracking-widest text-[#4B5563] px-4 py-3（`#6B7280` 在 `#F0F3F7` 上只有 4.34:1）
+  th: text-[10px] font-bold text-[#4B5563] px-4 py-3（`#6B7280` 在 `#F0F3F7` 上只有 4.34:1）
 tbody:
   tr: border-t border-[#F0F3F7] hover:bg-[#F7F9FC] transition-colors
   td: text-sm font-medium text-[#1A1A1A] px-4 py-3
@@ -266,7 +266,7 @@ tbody:
 ## Form Elements
 
 ```
-Label: text-[10px] font-bold uppercase tracking-widest text-[#6B7280] mb-1.5
+Label: text-[10px] font-bold text-[#6B7280] mb-1.5
 Input: 
   bg-white border border-[#E5E7EB] rounded-xl px-4 py-2.5
   text-sm font-medium text-[#1A1A1A]

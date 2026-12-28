@@ -86,8 +86,7 @@ Logo:         白色版（見第 6 節）
 | 說明、時間戳 | `font-normal` + 次要色 |
 
 - 一個畫面不超過 **4 種**字級。
-- 中文不要加 `uppercase` / 大字距（`tracking-widest` 只用在英文或數字微標籤）。
-  其他檔案寫 `uppercase tracking-widest` 的標籤，遇到中文一律去掉這兩個 class。
+- 小標籤不分中英文，都不加 `uppercase` 與寬字距（`tracking-wide` 以上）；縮寫照原樣寫。
 - 字型載入要包含實際用到的字重：`wght@400;500;600;700;900`。
 
 ---
@@ -96,7 +95,7 @@ Logo:         白色版（見第 6 節）
 
 - 間距用 4 的倍數，同一層級的間距要一致（列表列高、卡片內距不要忽大忽小）。
 - 分隔優先順序：**留白 > 1px 細線 `#E5E7EB` > 淺底色 > 陰影**。不要四種一起用。
-- 陰影只用一種柔和層級（`shadow-sm` 或 `shadow-[0_1px_3px_rgba(0,0,0,0.06)]`），浮層（modal、dropdown）才用較深陰影。
+- 按鈕是平面，不加陰影；其他元件的陰影只用一種柔和層級（`shadow-sm` 或 `shadow-[0_1px_3px_rgba(0,0,0,0.06)]`），浮層（modal、dropdown）才用較深陰影。
 - 卡片 hover 只做「陰影加深」或「上移 2px」，**不要 `scale-105`**（列表會抖動、文字會糊）。
 - 動畫 150–250ms，只用在狀態回饋；不要進場淡入、視差、自動輪播。所有動畫都要有 `motion-reduce:` 版本（見 `references/shared/accessibility.md` 第 4 節）。
 - Logo 一個畫面只出現一次（header 或側欄頂端擇一），不要 icon rail 放 icon、header 又放 wordmark。
@@ -129,12 +128,10 @@ Logo:         白色版（見第 6 節）
 | 每顆按鈕都有顏色 | 一個主按鈕，其他 ghost / 線框 |
 | 統計數字用彩色大字排滿 | 數字 `#1A1A1A`，只有異常值上色 |
 
-**ECOCO 品牌規範優先的項目**（跟共用第 8 節不同，照品牌規範做，不算 AI 味）：
+**可以保留的項目**（理由見共用第 8 節「不算 AI 味的情況」）：
 
-- 主 CTA 的橘色陰影（`components.md` Primary CTA）
 - 滑出面板與彈窗背後遮罩的輕微模糊（`components.md` Sidebar / Panel）
-- 英文微標籤用大寫加寬字距（`brand-core.md`）；只用在表頭、欄名、分類標籤，不在每個標題上方加
-- 品牌識別用的橫向色線：行銷圖 8px 橫條（`surfaces/marketing.md`）、簡報內容頁頂部 4px 色條與封面小 badge 或線條（`surfaces/deck.md`）、文件封面副線條或小 badge（`surfaces/document.md`）、通知信 Header 細線（`surfaces/email.md`）。一頁最多一條，不可轉成側邊直條
+- 品牌橫線：行銷圖 8px 橫條（`surfaces/marketing.md`）、簡報內容頁頂部 4px 色條與封面小 badge 或線條（`surfaces/deck.md`）、文件封面副線條或小 badge（`surfaces/document.md`）、通知信 Header 細線（`surfaces/email.md`）。一頁最多一條
 
 ---
 

@@ -88,16 +88,15 @@ font-mono        → AI prompt 程式碼片段（等寬字型）
 Hero h1:         text-5xl / text-6xl + font-black + tracking-tight
 Section h2:      text-xl + font-black + tracking-tight
 Panel title:     text-lg + font-black + tracking-tight
-Label (micro):   text-[10px] + font-bold + tracking-widest + uppercase
+Label (micro):   text-[10px] + font-bold
 Body text:       text-sm + font-medium + leading-relaxed
 Search input:    text-[13px] + font-normal
 Button CTA:      text-[15px] + font-bold
-Badge text:      text-[10px] / text-[13px] + font-bold + uppercase
+Badge text:      text-[10px] / text-[13px] + font-bold
 ```
 
 ### Chinese Typography Rules
 - 標題不加標點符號結尾
-- 英文/數字混排時，英文用 uppercase + tracking-wide 增強辨識
 - 中英混排標題：中文在前，英文縮寫用括號 `(ALL)` 標注
 
 ---
@@ -110,7 +109,7 @@ Badge text:      text-[10px] / text-[13px] + font-bold + uppercase
 ```
 bg-[#FF5000] text-white text-xl font-bold rounded-full
 px-6 py-3 | py-3.5 px-4 (full-width)
-shadow-[0_4px_16px_rgba(255,80,0,0.3)]
+（平面，不加陰影）
 hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
 （橘底一律白字，不分字級；品牌決定，見 references/components.md）
 ```
@@ -119,7 +118,7 @@ hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
 ```
 bg-[#060E9F] text-white font-bold rounded-full
 hover:bg-[#050B7F]（hover 加深同色，不切換成橘色）
-shadow-sm transition-colors
+transition-colors（平面，不加陰影）
 ```
 
 **Ghost / Utility Button**
@@ -159,8 +158,8 @@ Hover: -translate-y-0.5 transition-all duration-200（不用 scale）
 
 ### Badges / Tags
 ```
-Category badge:  bg-[#F0F3F7] text-[#060E9F] rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest
-Format badge:    bg-[#F0F3F7] text-[#1A1A1A] rounded px-2 py-0.5 text-xs font-black uppercase
+Category badge:  bg-[#F0F3F7] text-[#060E9F] rounded-lg px-2.5 py-1 text-[10px] font-bold
+Format badge:    bg-[#F0F3F7] text-[#1A1A1A] rounded px-2 py-0.5 text-xs font-black
 Hashtag:         bg-[#F7F9FC] border border-[#E5E7EB] text-[#6B7280] rounded text-[10px] font-bold
 Campaign badge:  bg-orange-50 text-[#1A1A1A] border border-[#FF5000] rounded-lg
 Usage scenario:  bg-blue-50 text-[#060E9F] border border-blue-100 rounded-lg
@@ -235,7 +234,7 @@ Floating button: z-30
 中陰影（hover）:  shadow-md
 Panel 陰影:      shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 搜尋框:          無陰影；手機搜尋彈窗 shadow-[0_10px_30px_rgba(0,0,0,0.16)]
-橘色發光:        shadow-[0_4px_16px_rgba(255,80,0,0.3)]
+按鈕:            無陰影（平面）
 底部 bar 陰影:   shadow-[0_-4px_16px_rgba(0,0,0,0.04)]
 ```
 
@@ -263,8 +262,8 @@ Hero 遮罩層級：
 ### 設計守則
 - 按鈕 CTA 一律 `rounded-full`；容器、卡片、badge 用 `rounded-xl` 或 `rounded-lg`
 - 只有一個「最重要的行動」會用橘色，其他次要行動用藍色或 ghost 樣式
-- 微標籤文字（10px）加 `uppercase + tracking-widest` 增強可讀性
-- Hover 狀態必須有回饋：color / shadow / 上移 2px，至少一種；列表與卡片不用 scale
+- 小標籤不加 `uppercase` 與寬字距
+- Hover 狀態必須有回饋：color / shadow / 上移 2px，至少一種（按鈕不用 shadow）；列表與卡片不用 scale
 - 圖示使用 Lucide React，大小通常 `w-4 h-4` 到 `w-5 h-5`
 
 ---
@@ -321,7 +320,7 @@ hover:shadow-md hover:-translate-y-0.5 transition-all duration-200
 依照 ECOCO_DESIGN.md 建立表單：
 背景遮罩: bg-[#1A1A1A]/20 backdrop-blur-sm
 卡片: bg-white rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
-Submit 按鈕: bg-[#FF5000] text-white text-xl rounded-full font-bold shadow-[0_4px_16px_rgba(255,80,0,0.3)]
+Submit 按鈕: bg-[#FF5000] text-white text-xl rounded-full font-bold（不加陰影）
 Cancel 按鈕: ghost style, text-[#6B7280] hover:text-[#1A1A1A]
 ```
 

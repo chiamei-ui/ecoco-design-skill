@@ -94,7 +94,7 @@
 背景: 白色
 圖表主色: 依系統 variant（Analytics 用藍，Campaign 用橘）
 數字指標: font-black 72px text-[#1A1A1A]
-指標說明: text-[10px] font-bold uppercase tracking-widest text-[#6B7280]
+指標說明: text-[10px] font-bold text-[#6B7280]
 資料來源: 右下角 text-[#6B7280] 12px
 ```
 
