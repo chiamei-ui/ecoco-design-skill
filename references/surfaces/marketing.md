@@ -202,7 +202,7 @@ A3 Landscape: 420×297mm，解析度 300dpi，CMYK
 橘底、深色照片: ecoco logo 純白版（assets/logo/white/）
 所有深色底:     禁止加白色底板
 最小尺寸:       數位 80px 寬；印刷 20mm 寬
-隔離區:         logo 四周留 logo 高度 × 0.5 的空白
+隔離區:         logo 四周留 logo 高度 25% 以上的空白（見 assets/catalog.md）
 ```
 
 ---
