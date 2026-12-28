@@ -173,4 +173,4 @@ v2.0：多 surface 架構 + 品牌素材 catalog
 ---
 
 *ecoco design skill 由 ecoco 設計團隊維護。*
-*聯絡：chiamei@ecoco.xyz*
+*聯絡：ecoco 設計團隊*
