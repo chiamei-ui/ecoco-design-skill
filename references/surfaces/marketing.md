@@ -172,7 +172,8 @@ A3 Landscape: 420×297mm，解析度 300dpi，CMYK
 
 ### 角色
 ```
-構圖（邊角探頭、全家福、單人主視覺）、3D 版與宣導貼文的表情: 見 assets/catalog.md「角色構圖」
+構圖（邊角探頭、全家福、單人主視覺）、3D 版（亮寶可用 AI 生成的例外流程）: 見 assets/catalog.md「角色構圖」
+亮寶造型（新作品一律白 T 新版）與宣導貼文的表情: 見 assets/catalog.md「Liang-bao（亮寶）」
 ```
 
 ### 照片
