@@ -27,7 +27,7 @@ xl:  1280px → 卡片 4 欄
 **Mobile 特別規則：**
 - 搜尋框佔滿寬度，border-radius 動態切換
 - Sidebar 在 mobile 全螢幕（`w-full`），md 以上固定 420px
-- 格式篩選按鈕橫向滑動（`overflow-x-auto scrollbar-hide`）
+- 格式篩選按鈕放不下就換行（`flex flex-wrap gap-2`），不做橫向滑動（`references/shared/ui-restraint.md` 第 6 節）
 - Hero 文字 mobile `text-5xl`，desktop `md:text-6xl`
 
 **出稿前的四種寬度檢查：** 375 / 768 / 1024 / 1440px 各截一張圖，檢查項目（橫向捲動、文字截斷、按鈕擠成兩行、表格爆出容器、表格在 375px 要能 `overflow-x-auto` 橫向捲動）見 `references/shared/responsive-check.md`。

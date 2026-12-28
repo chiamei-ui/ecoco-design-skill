@@ -282,7 +282,7 @@ xl:  1280px → 卡片 4 欄
 ### Mobile Considerations
 - 搜尋框在 mobile 佔滿寬度，border radius 動態切換
 - Sidebar 在 mobile 全螢幕 (`w-full`)，md 以上才固定 420px
-- 格式篩選按鈕可橫向滑動 (`overflow-x-auto scrollbar-hide`)
+- 格式篩選按鈕在 mobile 放不下就換行（`flex flex-wrap gap-2`），不做橫向滑動
 - Hero 文字在 mobile 縮小 (`text-5xl`)，desktop 放大 (`md:text-6xl`)
 
 ---
