@@ -31,7 +31,7 @@ ecoco 的視覺語言是「**現代環保科技品牌**」— 乾淨、大膽、
 
 ### Brand Colors（品牌色）
 ```
---color-ecoco-orange:     #FF5000   → 主要 CTA、強調色、邊框高亮
+--color-ecoco-orange:     #FF5000   → 主要 CTA、強調色
 --color-ecoco-blue:       #060E9F   → 次要 CTA、資訊型 badge、連結
 --color-ecoco-yellow:     #FFCE00   → 輔助標記（如 folder icon、highlight）
 --color-ecoco-light-blue: #8EB9C9   → 圖表、說明性區塊
@@ -60,7 +60,7 @@ Status (info):       #060E9F (ecoco-blue)
 ```
 
 ### Color Usage Rules（使用規則）
-- `#FF5000` 只用於：主要 CTA 按鈕、search bar 邊框、hover 高亮
+- `#FF5000` 只用於：主要 CTA 按鈕、hover 高亮
 - `#060E9F` 只用於：次要行動按鈕、category badge 文字、資訊圖示
 - **不要讓橘色與藍色在同一個元件上競爭注意力**
 - 頁面背景永遠是 `#F7F9FC`，不是純白
@@ -90,7 +90,7 @@ Section h2:      text-xl + font-black + tracking-tight
 Panel title:     text-lg + font-black + tracking-tight
 Label (micro):   text-[10px] + font-bold + tracking-widest + uppercase
 Body text:       text-sm + font-medium + leading-relaxed
-Search input:    text-lg + font-bold
+Search input:    text-[13px] + font-normal
 Button CTA:      text-[15px] + font-bold
 Badge text:      text-[10px] / text-[13px] + font-bold + uppercase
 ```
@@ -138,13 +138,13 @@ bg-green-700 cursor-default text-white rounded-full
 bg-red-600 hover:bg-red-700 text-white rounded-full
 ```
 
-### Input / Search Bar
+### Input / Search Bar（資源庫頂端列；其他系統見 `references/components.md`）
 ```
-外框: border-[4px] border-[#FF5000]
-形狀: rounded-[40px] (collapsed) → rounded-[24px] (expanded)
-背景: bg-white shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]
-內距: px-6 py-3 md:py-4
-input: text-lg font-bold bg-transparent outline-none（外框加 focus-within:ring-2 focus-within:ring-[#060E9F] focus-within:ring-offset-2）
+外框: border border-transparent，使用中 border-[#E5E7EB]（不用粗框、不用橘色）
+形狀: rounded-[10px]
+背景: bg-[#F5F7FA]，使用中 bg-white
+內距: px-3 py-[7px]
+input: text-[13px] font-normal bg-transparent outline-none（外框加 focus-within:ring-2 focus-within:ring-[#060E9F] focus-within:ring-offset-2）
 placeholder: text-[#6B7280]
 ```
 
@@ -234,7 +234,7 @@ Floating button: z-30
 微陰影（卡片）:   shadow-sm
 中陰影（hover）:  shadow-md
 Panel 陰影:      shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
-搜尋框陰影:      shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]
+搜尋框:          無陰影；手機搜尋彈窗 shadow-[0_10px_30px_rgba(0,0,0,0.16)]
 橘色發光:        shadow-[0_4px_16px_rgba(255,80,0,0.3)]
 底部 bar 陰影:   shadow-[0_-4px_16px_rgba(0,0,0,0.04)]
 ```
@@ -280,7 +280,7 @@ xl:  1280px → 卡片 4 欄
 ```
 
 ### Mobile Considerations
-- 搜尋框在 mobile 佔滿寬度，border radius 動態切換
+- 資源庫的搜尋框在 mobile 收成 40px 圓形按鈕，點了開搜尋彈窗
 - Sidebar 在 mobile 全螢幕 (`w-full`)，md 以上才固定 420px
 - 格式篩選按鈕在 mobile 放不下就換行（`flex flex-wrap gap-2`），不做橫向滑動
 - Hero 文字在 mobile 縮小 (`text-5xl`)，desktop 放大 (`md:text-6xl`)

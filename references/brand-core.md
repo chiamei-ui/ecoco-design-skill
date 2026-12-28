@@ -10,7 +10,7 @@
 ### Brand Colors（品牌色——不可更動）
 
 ```css
---ecoco-orange:     #FF5000   /* 主要 CTA、強調、邊框高亮 */
+--ecoco-orange:     #FF5000   /* 主要 CTA、強調 */
 --ecoco-blue:       #060E9F   /* 次要 CTA、info badge、連結 */
 --ecoco-yellow:     #FFCE00   /* 輔助標記（folder icon、highlight） */
 --ecoco-light-blue: #8EB9C9   /* 圖表、說明性區塊 */
@@ -95,7 +95,7 @@ Section h2:    text-xl + font-black + tracking-tight
 Panel title:   text-lg + font-black + tracking-tight
 Label (micro): text-[10px] + font-bold + tracking-widest + uppercase
 Body text:     text-sm + font-medium + leading-relaxed
-Search input:  text-lg + font-bold
+Search input:  text-[13px] + font-normal
 Button CTA:    text-[15px] + font-bold
 Badge text:    text-[10px] / text-[13px] + font-bold + uppercase
 ```
@@ -129,7 +129,7 @@ Container:     max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
 微陰影（卡片）:    shadow-sm
 中陰影（hover）:   shadow-md
 Panel:            shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
-搜尋框:           shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]
+搜尋框:           無陰影；手機搜尋彈窗 shadow-[0_10px_30px_rgba(0,0,0,0.16)]
 橘色發光（CTA）:   shadow-[0_4px_16px_rgba(255,80,0,0.3)]
 Bottom bar:       shadow-[0_-4px_16px_rgba(0,0,0,0.04)]
 ```
@@ -159,7 +159,7 @@ Floating button: z-30
 
 ## Color Usage Rules
 
-- `#FF5000` **只用於**：主要 CTA 按鈕、search bar 邊框、hover 高亮。每頁只出現一次主要強調。
+- `#FF5000` **只用於**：主要 CTA 按鈕、hover 高亮。每頁只出現一次主要強調。
 - `#060E9F` **只用於**：次要行動按鈕、category badge 文字、資訊圖示
 - **禁止讓橘色與藍色在同一個元件上競爭注意力**
 - 頁面背景永遠是 `#F7F9FC`，不是純白
@@ -206,6 +206,6 @@ Floating button: z-30
 
 ## Icon System
 
-- 使用 **Lucide React**
+- 介面小圖示使用 **Lucide React**；圖卡、簡報等設計稿素材用 Magnific（分工見 `references/shared/ui-restraint.md` 第 3 節）
 - 標準尺寸：`w-4 h-4` 到 `w-5 h-5`
 - 顏色跟隨父元素文字色，不單獨設定品牌色除非有強調需求

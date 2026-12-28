@@ -71,6 +71,7 @@ Code block:  bg-[#F7F9FC]
 ```
 Table header: bg-[#F7F9FC], text-[10px] font-bold uppercase tracking-widest text-[#6B7280]
 Table row:    border-b border-[#E5E7EB], text-sm text-[#1A1A1A]
+手機閱讀:     寬表格改成卡片，不可左右滑（見 references/shared/responsive-check.md）
 ```
 
 ### Code Block

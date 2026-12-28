@@ -8,7 +8,8 @@
 
 ```
 請依照 ECOCO Design Skill 建構 [你的描述]。
-載入：SKILL.md → references/brand-core.md → references/[surface].md
+載入：SKILL.md → references/brand-core.md → references/shared/ui-restraint.md → references/surfaces/[surface].md
+有草稿時：照草稿做成可編輯版，不重新設計
 系統 variant：[Resource Hub / Campaign / Analytics / Internal Tools / Education / 新系統名稱]
 ```
 

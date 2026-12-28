@@ -39,7 +39,7 @@
 ## 品牌色票（不可更動）
 
 ```
-#FF5000  Orange    主要 CTA、強調、邊框高亮
+#FF5000  Orange    主要 CTA、強調
 #060E9F  Blue      次要 CTA、info badge、連結
 #FFCE00  Yellow    輔助標記（folder、highlight）
 #8EB9C9  Lt.Blue   圖表、說明性區塊
@@ -111,7 +111,7 @@ Hero       #000000    只在 Hero 區塊使用
 卡片（靜態）  shadow-sm
 卡片（hover） shadow-md
 Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
-搜尋框        shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]
+搜尋框        無陰影；手機搜尋彈窗 shadow-[0_10px_30px_rgba(0,0,0,0.16)]
 橘色 CTA 發光 shadow-[0_4px_16px_rgba(255,80,0,0.3)]
 ```
 

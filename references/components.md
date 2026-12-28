@@ -70,14 +70,16 @@ ECOCO 的按鈕 CTA 都是 `rounded-full`，所以只要按鈕裡有圖示，或
 ## Input / Search Bar
 
 ```
-外框: border-[4px] border-[#FF5000]（僅 Resource Hub 首頁的主搜尋框；它就是該頁唯一的橘色重點）
-      其他系統 / 後台 header 搜尋框：bg-[#F7F9FC] border border-[#E5E7EB] rounded-full，focus 時 border-[#060E9F]
-形狀: rounded-[40px]（collapsed）→ rounded-[24px]（expanded）
-背景: bg-white shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)]
-內距: px-6 py-3 md:py-4
-input: text-lg font-bold bg-transparent outline-none
-      （input 本身不畫框，焦點畫在外框：外框加 focus-within:ring-2 focus-within:ring-[#060E9F] focus-within:ring-offset-2）
-placeholder: text-[#6B7280]（白底 4.83:1；`#9CA3AF` 只有 2.54:1，不要用）
+Resource Hub（資源庫）的搜尋框放在頂端列，不用粗框、不用橘色：
+  平時:   bg-[#F5F7FA] border border-transparent rounded-[10px] px-3 py-[7px]，最寬 520px
+  使用中: bg-white border-[#E5E7EB]；有結果清單時清單接在正下方（手機彈窗的結果是另一張圓角卡片，間距 12px、圓角 20px）
+  文字:   text-[13px] font-normal，左側放搜尋圖示
+  手機:   頂端列只放 40px 圓形搜尋按鈕，點了開彈窗；彈窗內搜尋框 bg-white border border-[#EEF1F5]
+          rounded-full px-[18px] py-[13px] shadow-[0_10px_30px_rgba(0,0,0,0.16)]
+其他系統 / 後台 header 搜尋框: bg-[#F7F9FC] border border-[#E5E7EB] rounded-full，focus 時 border-[#060E9F]
+input:  bg-transparent outline-none（input 本身不畫框，焦點畫在外框：外框加
+        focus-within:ring-2 focus-within:ring-[#060E9F] focus-within:ring-offset-2）
+placeholder: text-[#6B7280]（白底 4.83:1，`#F5F7FA` 底 4.5:1；`#9CA3AF` 只有 2.54:1，不要用）
 ```
 
 ---
@@ -255,6 +257,8 @@ thead: bg-[#F0F3F7]
 tbody:
   tr: border-t border-[#F0F3F7] hover:bg-[#F7F9FC] transition-colors
   td: text-sm font-medium text-[#1A1A1A] px-4 py-3
+手機（小於 md）: 不顯示表格，每列改成一張卡片（樣式照 Cards），不可左右滑
+  卡片標題 text-sm font-semibold text-[#1A1A1A]；欄名 text-xs text-[#6B7280]；內容 text-sm text-[#1A1A1A]
 ```
 
 ---

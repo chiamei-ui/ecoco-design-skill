@@ -32,11 +32,11 @@
 **個性：** 效率、可信任、資源豐富
 
 ```
-主要強調: #FF5000（搜尋框、主 CTA）
+主要強調: #FF5000（主 CTA）
 次要強調: #060E9F（分類、badge）
 版型密度: 中密度（卡片網格）
 字體風格: font-black 標題，強對比
-識別元素: 橘色搜尋框邊框、藍色 category badge
+識別元素: 頂端列淺灰底搜尋框（無粗框）、藍色 category badge
 ```
 
 ---
@@ -125,7 +125,7 @@
 
 ### Step 3：記錄識別元素
 至少定義 3 個視覺元素讓使用者可以快速辨識「這是哪個系統」：
-- 例：「橘色搜尋框邊框」= Resource Hub
+- 例：「藍色 category badge」= Resource Hub
 - 例：「黃色 campaign badge」= Campaign 系統
 
 ### Step 4：定義橘色使用頻率

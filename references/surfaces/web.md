@@ -25,12 +25,12 @@ xl:  1280px → 卡片 4 欄
 ```
 
 **Mobile 特別規則：**
-- 搜尋框佔滿寬度，border-radius 動態切換
+- 資源庫頂端列的搜尋框收成 40px 圓形按鈕，點了開搜尋彈窗（見 `components.md`「Input / Search Bar」）
 - Sidebar 在 mobile 全螢幕（`w-full`），md 以上固定 420px
 - 格式篩選按鈕放不下就換行（`flex flex-wrap gap-2`），不做橫向滑動（`references/shared/ui-restraint.md` 第 6 節）
 - Hero 文字 mobile `text-5xl`，desktop `md:text-6xl`
 
-**出稿前的四種寬度檢查：** 375 / 768 / 1024 / 1440px 各截一張圖，檢查項目（橫向捲動、文字截斷、按鈕擠成兩行、表格爆出容器、表格在 375px 要能 `overflow-x-auto` 橫向捲動）見 `references/shared/responsive-check.md`。
+**出稿前的四種寬度檢查：** 375 / 768 / 1024 / 1440px 各截一張圖，檢查項目（橫向捲動、文字截斷、按鈕擠成兩行、表格爆出容器、寬表格在手機要改成卡片、不可左右滑）見 `references/shared/responsive-check.md`。
 
 ---
 
@@ -59,9 +59,9 @@ xl:  1280px → 卡片 4 欄
 
 ### 資源目錄頁（Resource Listing）
 ```
-結構: Header → Search Bar（橘框）→ Filter Bar → Card Grid
+結構: Header（含搜尋框）→ Filter Bar → Card Grid
 Grid: grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4
-Search: border-[4px] border-[#FF5000] rounded-[40px]（此頁唯一橘色重點，其他 CTA 不用橘）
+Search: 頂端列淺灰底搜尋框，無粗框、不用橘色（見 components.md「Input / Search Bar」）
 ```
 
 ### Dashboard 頁

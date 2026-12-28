@@ -77,7 +77,7 @@
 ```
 背景: #FF5000（橘色純色）或 #060E9F（藍色，依系統 variant）
 標題: 白色 font-black 52px
-章節編號: 超大數字（200px+ font-black，10% 白色 opacity 作為背景裝飾）
+章節編號: 小號數字放在標題旁（不大於標題字級，白色），不用超大數字當背景
 ```
 
 ### Type C：內容頁（Content）
@@ -133,7 +133,7 @@ CTA: 橘色圓角方塊（類似按鈕視覺）28px font-bold
 
 ## 圖示 / 圖形使用
 
-- 偏好使用線條圖示（Line icons），大小 48–64px
+- 偏好使用線條圖示（Line icons），大小 48–64px；素材用 Magnific（見 `references/shared/ui-restraint.md` 第 3 節）
 - 圖示色跟隨該頁主強調色
 - 品牌圖片用 16:9 或 1:1，不拉伸
 
