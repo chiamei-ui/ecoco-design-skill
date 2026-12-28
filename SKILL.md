@@ -1,6 +1,6 @@
 ---
 name: ecoco-design
-description: ECOCO 品牌設計規範（品牌色、字型、元件、Logo 與 IP 角色素材、各平台圖片尺寸）。製作 ECOCO 品牌的網頁、簡報、行銷圖卡、社群貼文、回收機螢幕廣告、App 彈窗／輪播／浮球、電子報或文件時使用；查詢 ECOCO 各平台圖片尺寸時也使用。只限 ECOCO 品牌；台塑便利家／智慧補充站／水精靈的設計改用 bianlijia-design。觸發詞：ECOCO 設計、ECOCO 品牌規範、ECOCO 品牌色、ECOCO 圖卡、Banner、活動圖、回收機廣告、App 彈窗、尺寸規格。
+description: ECOCO 品牌設計規範（品牌色、字型、元件、Logo 與 IP 角色素材、各平台圖片尺寸）。製作 ECOCO 品牌的網頁、簡報、行銷圖卡、社群貼文、回收機螢幕廣告與操作畫面、App 介面、App 彈窗／輪播／浮球、電子報或文件時使用；查詢 ECOCO 各平台圖片尺寸時也使用。只限 ECOCO 品牌；台塑便利家／智慧補充站／水精靈的設計改用 bianlijia-design。觸發詞：ECOCO 設計、ECOCO 品牌規範、ECOCO 品牌色、ECOCO 圖卡、Banner、活動圖、回收機廣告、App 彈窗、尺寸規格。
 ---
 
 # ECOCO Design Skill
@@ -21,12 +21,24 @@ ecoco 是一個現代環保科技品牌。視覺語言：**乾淨、大膽、有
 
 ## Core Design Principles（核心設計原則）
 
+**先看你在做哪一類**，原則 1、2、6 的用色限制範圍不同：
+
+| 類別 | 橘、漸層、大面積藍與黃 |
+|---|---|
+| 網頁、後台 | 照原則 1、2、6 全部限制 |
+| App 介面 | 照原則 1、2、6；頂欄、圖示與卡片標題列照 `references/system-variants.md`「消費者 App」 |
+| 社群圖、行銷圖、LINE 選單、活動主視覺 | 放寬，照 `references/surfaces/marketing.md` |
+| 回收機操作畫面 | 照 `references/surfaces/kiosk.md` |
+| 簡報、文件、電子報 | 照各自的 surface 檔 |
+
 ### 1. One Orange Rule
 每個畫面只能有**一個最重要的行動**使用橘色 `#FF5000`。
 橘色是視覺錨點，不是裝飾色。其他 CTA 用藍色或 ghost。
+這條管的是網頁、後台、App 裡**可以點的元素**；App 的功能圖示與目前分頁圖示可用橘色。社群與行銷圖的橘可以同時當標題、標籤與按鈕色。
 
 ### 2. No Gradient Rule
-背景、按鈕、卡片一律純色。禁止 `bg-gradient-*` 任何用法。
+網頁、後台、App 的背景、按鈕、卡片一律純色，禁止 `bg-gradient-*` 任何用法。
+社群與行銷圖：一般圖卡純色；里程碑、慶祝、活動主視覺、節慶形象圖可以用品牌色漸層與光暈（`references/surfaces/marketing.md`）。
 
 ### 3. System Identity Through Accent Pairing
 ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合**創造系統識別。
@@ -41,11 +53,12 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 
 ### 6. Neutral First（中性色撐場面，品牌色當重點）
 後台 / 工具畫面 **≥ 90% 面積是中性色**（白、`#F7F9FC`、灰階），品牌色只點在重點上。
-品牌藍 `#060E9F` **禁止大面積**：不可用於整條側欄、header、頁面背景、實心 active 大色塊、整片藍色列表標題。
+品牌藍 `#060E9F` 在網頁、後台、App **禁止大面積**：不可用於整條側欄、header、頁面背景、實心 active 大色塊、整片藍色列表標題。
 → 面積預算、導覽寫法、AI 味清單詳見 `references/taste.md`（**所有 UI 工作必讀**）
 
 ### 7. White Logo on Dark
-深色底、藍底、橘底、深色照片上 **一律用純白版 logo**（`assets/logo/white/`）。
+深色底、藍底、橘底、深色照片上 **一律用純白版 logo**（`assets/logo/white/`）。白、淺灰、米色、**黃底用彩色原版**。
+唯一例外：名片與回收機的黑底可以用「橘 eco＋白 co」雙色版，見 `references/taste.md` 第 6 節。
 禁止「深色底 + 白色方塊底板 + 彩色 logo」，也禁止用 CSS filter 把 logo 轉白。
 
 ---
@@ -53,9 +66,9 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 ## Brand Color Constants（品牌色——不可更動）
 
 ```
-Orange:     #FF5000   → 主要 CTA（每頁僅一個）
-Blue:       #060E9F   → 次要 CTA、info badge、小圖示（禁止大面積）
-Yellow:     #FFCE00   → 輔助標記（folder、highlight）
+Orange:     #FF5000   → 主要 CTA（網頁、後台、App 每頁僅一個）
+Blue:       #060E9F   → 次要 CTA、info badge、小圖示（網頁、後台、App 禁止大面積；社群圖可滿版）
+Yellow:     #FFCE00   → 輔助標記；社群圖主底色、App 頂欄（不當按鈕色）
 Light Blue: #8EB9C9   → 圖表、說明性區塊
 Beige:      #FAE0B8   → 暖色說明區塊背景
 Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可當文字，對比不足）
@@ -77,7 +90,9 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 | 網站 / Web App / 後台系統 | `references/surfaces/web.md` |
 | 簡報 / Slide Deck | `references/surfaces/deck.md` |
 | 行銷素材 / Social Post / Banner | `references/surfaces/marketing.md` |
-| 回收機螢幕 / App 版位 / FB 活動圖的尺寸 | `references/surfaces/platform-sizes.md` |
+| 回收機**操作畫面**（登入、投遞、完成、待機首頁） | `references/surfaces/kiosk.md` |
+| 消費者 App 介面 | `references/surfaces/web.md` ＋ `references/system-variants.md`「消費者 App」 |
+| 回收機螢幕廣告 / App 版位 / FB、IG、LINE 圖的尺寸 | `references/surfaces/platform-sizes.md` |
 | 電子報 / Email | `references/surfaces/email.md` |
 | 文件 / 技術規格 / Report | `references/surfaces/document.md` |
 
@@ -89,6 +104,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - `assets/catalog.md` → 需要使用 logo、圖形素材或 IP 角色時
 - `references/shared/attention-hierarchy.md` → **所有設計必讀**：每個畫面重點最多 3 個、資訊分三層、照使用者工作流排版（品牌無關，兩個品牌共用）
 - `references/shared/ui-restraint.md` → **所有設計必讀**：少框少粗字、裝飾克制、圖示素材來源、引導提示與遮罩排版、一致性、有草稿就照草稿、避免 AI 味（品牌無關，兩個品牌共用）
+- `references/shared/social-design.md` → **做社群圖、行銷圖、LINE 選單必讀**：節慶姊妹版、教學圖、輪播、角色位置、照片不壓字、功能型入口選簡約版（品牌無關，兩個品牌共用）
 - `references/shared/` → 品牌無關的共用細節（注意力與資訊分層、介面克制與一致性、對比門檻、鍵盤焦點、游標、減少動態、膠囊按鈕留白、四種寬度、既有專案流程、出稿共用檢查）。這個資料夾也被 `bianlijia-design`（台塑便利家）引用，**改它兩個品牌同時生效**，規則見 `references/shared/README.md`
 
 ---
@@ -111,17 +127,19 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 
 ## Pre-Ship Checklist（出稿前確認）
 
-- [ ] 頁面背景是 `#F7F9FC`（不是純白）
-- [ ] 只有一個元素使用 `#FF5000` 橘色
-- [ ] 沒有任何 `bg-gradient-*`
+> 標「網頁類」的只檢查網頁、後台、App；社群與行銷圖改勾 `references/surfaces/marketing.md` 最後的檢查。
+
+- [ ] 網頁類：頁面背景是 `#F7F9FC`（不是純白）
+- [ ] 網頁類：主按鈕只有一顆用 `#FF5000` 橘色（App 的功能圖示、分頁圖示不計）
+- [ ] 網頁類：沒有任何 `bg-gradient-*`
 - [ ] 字型堆疊是 `"Inter", "Noto Sans TC", system-ui, sans-serif`，兩種字型都有載入
 - [ ] 沒有使用 Tailwind 預設 `blue-500/600` 或 `orange-500`
-- [ ] Hero 以外沒有全黑背景
+- [ ] 網頁類：Hero 以外沒有全黑背景
 - [ ] 按鈕是平面，沒有陰影
 - [ ] 所有按鈕 CTA 是 `rounded-full`；容器、卡片是 `rounded-xl / rounded-2xl`
-- [ ] 品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）
-- [ ] 瞇眼看截圖，畫面主體是中性色，第一眼落在最重要的一個元素
-- [ ] 深色 / 彩色底上的 logo 是 `assets/logo/white/` 純白版，沒有白色底板
+- [ ] 網頁類：品牌藍沒有大面積使用（側欄、header、背景、實心 active 色塊、整片藍色標題）；消費者 App 卡片頂端的細標題列不計
+- [ ] 瞇眼看截圖，第一眼落在最重要的一個元素；網頁類的畫面主體是中性色
+- [ ] 深色、藍、橘底上的 logo 是 `assets/logo/white/` 純白版（名片與回收機黑底可用雙色版）；黃、米色底是彩色原版；沒有白色底板
 - [ ] **文字對比（ECOCO 色）**：橘底 `#FF5000` **一律白字，不分字級**（品牌決定，優先於共用檢查的對比門檻；白字 3.28:1 不因此擋下）；其他常用組合的實算值見 `references/brand-core.md`「Contrast」
 - [ ] **焦點色**：焦點框用 `#060E9F`（`focus-visible:ring-[#060E9F]`）；深色 / 藍 / 橘底上改白色 ring
 - [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、瞇眼與灰階測試、注意力與工作流、克制與一致性）
@@ -129,6 +147,8 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 ---
 
 ## Anti-Patterns（絕對禁止）
+
+> 漸層、多個橘色、黑底、大面積藍這幾列管網頁、後台、App；社群與行銷圖見 `references/surfaces/marketing.md`，回收機見 `references/surfaces/kiosk.md`。
 
 | ❌ 禁止 | ✅ 正確做法 |
 |---|---|

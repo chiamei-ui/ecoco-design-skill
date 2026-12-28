@@ -85,7 +85,7 @@ System variant: Campaign
 ```
 請依照 ecoco-design/SKILL.md 建立一張 Instagram 方形貼文。
 Surface: Marketing
-尺寸：1080×1080px
+尺寸：1200×1200px
 主題：2025 年度活動宣傳
 ```
 
@@ -113,13 +113,14 @@ ecoco-design/
     ├── components.md            ← 元件規則（按鈕、卡片、badge 等）
     ├── system-variants.md       ← 不同系統如何差異化視覺識別
     ├── prompting.md             ← AI agent 7 步驟工作流程
-    ├── shared/                  ← 品牌無關的共用細節（對比、焦點、游標、減少動態、膠囊留白、四種寬度、既有專案流程、介面克制與一致性、出稿共用檢查）
+    ├── shared/                  ← 品牌無關的共用細節（對比、焦點、游標、減少動態、膠囊留白、四種寬度、既有專案流程、介面克制與一致性、社群與行銷圖共用做法、出稿共用檢查）
     │                               也被 bianlijia-design（台塑便利家）引用，改一次兩個品牌同時生效；不准放品牌色碼
     └── surfaces/
         ├── web.md               ← 網站 / Web App / 後台
         ├── deck.md              ← 簡報
         ├── marketing.md         ← 行銷素材
-        ├── platform-sizes.md    ← ECOCO 各平台圖片尺寸（回收機、App、FB）
+        ├── kiosk.md             ← 回收機操作畫面
+        ├── platform-sizes.md    ← ECOCO 各平台圖片尺寸（回收機、App、FB、IG、LINE）
         ├── email.md             ← 電子報
         └── document.md         ← 技術文件 / 白皮書
 ```
@@ -144,6 +145,7 @@ ecoco-design/
 | Analytics | 藍 #060E9F | 淺藍 #8EB9C9 | 數據、Dashboard |
 | Internal Tools | 藍 #060E9F | 米 #FAE0B8 | 後台、工具 |
 | Education | 青 #0076A9 | 米 #FAE0B8 | 教育、學習 |
+| 消費者 App | 橘 #FF5000 | 黃 #FFCE00 | 消費者手機 App |
 
 ---
 

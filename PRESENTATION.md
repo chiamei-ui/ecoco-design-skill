@@ -20,7 +20,8 @@
 | 網站 / Web App / 後台 | `surfaces/web.md` |
 | 簡報 / Slide Deck | `surfaces/deck.md` |
 | 行銷素材 / Social Post | `surfaces/marketing.md` |
-| 回收機螢幕 / App 版位 / FB 活動圖尺寸 | `surfaces/platform-sizes.md` |
+| 回收機操作畫面 | `surfaces/kiosk.md` |
+| 回收機螢幕廣告 / App 版位 / FB、IG、LINE 圖尺寸 | `surfaces/platform-sizes.md` |
 | 電子報 / Email | `surfaces/email.md` |
 | 技術文件 / Report | `surfaces/document.md` |
 
@@ -28,8 +29,8 @@
 
 ## 5 大核心設計原則
 
-1. **One Orange Rule** — 每個畫面只有一個元素使用橘色 `#FF5000`
-2. **No Gradient Rule** — 所有背景、按鈕一律純色，禁止漸層
+1. **One Orange Rule** — 網頁、後台、App 每個畫面只有一個可點的元素用橘色 `#FF5000`；社群與行銷圖放寬
+2. **No Gradient Rule** — 網頁、後台、App 一律純色，禁止漸層；社群與行銷圖只有里程碑、慶祝、活動主視覺、節慶形象圖可用
 3. **System Identity Through Accent Pairing** — 不同系統用不同配色組合建立識別
 4. **Chinese Typography First** — 英文、數字用 Inter，中文用 Noto Sans TC
 5. **Structural Depth, Not Decoration** — 層次感靠陰影與留白，不靠裝飾
@@ -77,7 +78,7 @@ Hero       #000000    只在 Hero 區塊使用
 
 ---
 
-## 5 大系統識別（System Variants）
+## 系統識別（System Variants）
 
 | 系統 | 主色 | 次色 | 個性 |
 |---|---|---|---|
@@ -86,6 +87,7 @@ Hero       #000000    只在 Hero 區塊使用
 | Analytics | 藍 #060E9F | 淺藍 #8EB9C9 | 精準、資訊密集 |
 | Internal Tools | 藍 #060E9F | 米 #FAE0B8 | 實用、溫暖 |
 | Education | 青 #0076A9 | 米 #FAE0B8 | 知識感、循序漸進 |
+| 消費者 App | 橘 #FF5000 | 黃 #FFCE00 | 清楚、好按、輕快 |
 
 ---
 
@@ -119,6 +121,8 @@ Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 
 ## Anti-Patterns（絕對禁止）
 
+> 本節與下面的 Checklist 管網頁、後台、App；社群與行銷圖見 `surfaces/marketing.md`。
+
 | ❌ 禁止 | ✅ 正確做法 |
 |---|---|
 | `bg-gradient-to-r ...` | 純色背景 |
@@ -134,7 +138,7 @@ Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 ## 出稿前 Checklist
 
 - [ ] 頁面背景是 `#F7F9FC`
-- [ ] 只有一個元素使用 `#FF5000`
+- [ ] 主按鈕只有一顆用 `#FF5000`（App 的功能圖示、分頁圖示不計）
 - [ ] 沒有任何 `bg-gradient-*`
 - [ ] 字型堆疊是 `"Inter", "Noto Sans TC", system-ui, sans-serif`
 - [ ] 沒有 Tailwind 預設 `blue-500` 或 `orange-500`

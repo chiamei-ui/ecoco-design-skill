@@ -10,7 +10,7 @@
 請依照 ECOCO Design Skill 建構 [你的描述]。
 載入：SKILL.md → references/brand-core.md → references/shared/ui-restraint.md → references/surfaces/[surface].md
 有草稿時：照草稿做成可編輯版，不重新設計
-系統 variant：[Resource Hub / Campaign / Analytics / Internal Tools / Education / 新系統名稱]
+系統 variant：[Resource Hub / Campaign / Analytics / Internal Tools / Education / 消費者 App / 新系統名稱]
 ```
 
 ---
@@ -25,7 +25,9 @@
 | 網站 / Web App / 後台 | `references/surfaces/web.md` |
 | 簡報 | `references/surfaces/deck.md` |
 | 行銷素材 | `references/surfaces/marketing.md` |
-| 回收機螢幕 / App 版位 / FB 活動圖的尺寸 | `references/surfaces/platform-sizes.md` |
+| 回收機操作畫面 | `references/surfaces/kiosk.md` |
+| 消費者 App | `references/surfaces/web.md` ＋ `references/system-variants.md`「消費者 App」 |
+| 回收機螢幕廣告 / App 版位 / FB、IG、LINE 圖的尺寸 | `references/surfaces/platform-sizes.md` |
 | 電子報 / Email | `references/surfaces/email.md` |
 | 文件 / 規格書 | `references/surfaces/document.md` |
 
@@ -43,6 +45,7 @@
 | Analytics | #060E9F | #8EB9C9 |
 | Internal Tools | #060E9F | #FAE0B8 |
 | Education | #0076A9 | #FAE0B8 |
+| 消費者 App | #FF5000 | #FFCE00 |
 | 新系統 | 從 brand-core.md 色票中選擇 | — |
 
 → 確定後，該系統的主強調色就是這個 surface 的主 CTA 色
@@ -97,8 +100,8 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 **自我審查問題：**
 1. 這個 surface 看起來像 ecoco 嗎？（品牌識別確認）
 2. 這個 surface 和其他 ecoco 系統看起來不同嗎？（系統識別確認）
-3. 主強調色是否只出現在一個主要行動上？
-4. 有沒有任何漸層色？
+3. 網頁、後台、App：主強調色是否只出現在一個主要行動上？
+4. 網頁、後台、App：有沒有任何漸層色？社群與行銷圖：漸層是否只用在里程碑、慶祝、活動主視覺、節慶形象圖？
 5. 字型堆疊是不是 Inter → Noto Sans TC？
 
 ---
@@ -148,11 +151,11 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 ### 建立行銷素材
 ```
 請依照 ECOCO Design Skill 建立 [素材名稱]。
-- Surface: Marketing（載入 references/surfaces/marketing.md）
+- Surface: Marketing（載入 references/surfaces/marketing.md、references/shared/social-design.md）
 - System variant: [選擇系統]
-- 尺寸: [1080×1080px / 1080×1920px / 其他]
+- 尺寸: [1200×1200px / 1080×1350px / 其他，見 references/surfaces/platform-sizes.md]
 - 訊息: [主標 / 副標 / CTA 文字]
-- 禁止超過 3 種品牌色 / 禁止漸層
+- 禁止超過 3 種品牌色 / 一般圖卡不用漸層（里程碑、慶祝、活動主視覺、節慶形象圖可用品牌色漸層）
 ```
 
 ### 建立 Email
@@ -174,7 +177,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 |---|---|
 | 用了 `bg-orange-500` | 換成 `bg-[#FF5000]` |
 | 用了 `text-blue-600` | 換成 `text-[#060E9F]` |
-| 用了漸層背景 | 換成純色 |
+| 網頁、後台、App 用了漸層背景 | 換成純色 |
 | 多個橘色 CTA | 其他按鈕改 Secondary（藍色）或 Ghost |
 | Hero 外的黑色背景 | 改用深色圖片 + 遮罩，或改用 `#1A1A1A` 深灰 |
 | 忘記 Inter / Noto Sans TC | 照 `references/brand-core.md`「載入方式」補 `<link>` 與 `font-family` |
