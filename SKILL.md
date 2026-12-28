@@ -54,7 +54,7 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 
 ```
 Orange:     #FF5000   → 主要 CTA（每頁僅一個）
-Blue:       #060E9F   → 次要 CTA、info badge、細指示條（禁止大面積）
+Blue:       #060E9F   → 次要 CTA、info badge、小圖示（禁止大面積）
 Yellow:     #FFCE00   → 輔助標記（folder、highlight）
 Light Blue: #8EB9C9   → 圖表、說明性區塊
 Beige:      #FAE0B8   → 暖色說明區塊背景
@@ -88,7 +88,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - `references/system-variants.md` → 如何讓不同系統有各自識別
 - `assets/catalog.md` → 需要使用 logo、圖形素材或 IP 角色時
 - `references/shared/attention-hierarchy.md` → **所有設計必讀**：每個畫面重點最多 3 個、資訊分三層、照使用者工作流排版（品牌無關，兩個品牌共用）
-- `references/shared/ui-restraint.md` → **所有設計必讀**：少框少粗字、裝飾克制、圖示素材來源、引導提示與遮罩排版、一致性、有草稿就照草稿（品牌無關，兩個品牌共用）
+- `references/shared/ui-restraint.md` → **所有設計必讀**：少框少粗字、裝飾克制、圖示素材來源、引導提示與遮罩排版、一致性、有草稿就照草稿、避免 AI 味（品牌無關，兩個品牌共用）
 - `references/shared/` → 品牌無關的共用細節（注意力與資訊分層、介面克制與一致性、對比門檻、鍵盤焦點、游標、減少動態、膠囊按鈕留白、四種寬度、既有專案流程、出稿共用檢查）。這個資料夾也被 `bianlijia-design`（台塑便利家）引用，**改它兩個品牌同時生效**，規則見 `references/shared/README.md`
 
 ---
@@ -140,7 +140,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 | `font-family: Arial` | `"Inter", "Noto Sans TC", system-ui, sans-serif` |
 | 兩種品牌色在同一元件競爭 | 每個元件只用一種主色 |
 | 整條 `bg-[#060E9F]` 側欄 / header | 白或 `#F7F9FC` 底 + 細邊框；要深色用 `#1A1A1A` |
-| 導覽 active 用實心藍色大色塊 | 淺底 + 深色字 + 左側 3px 色條 |
+| 導覽 active 用實心藍色大色塊 | 淺灰實心底 + 深色加粗字 + 圖示變色，不加側邊色條 |
 | 列表標題全部藍色 | `#1A1A1A` semibold，hover 才變化 |
 | 深色底 + 白色方塊 + 彩色 logo | 直接放純白版 logo |
 | `filter: invert(1)` 把 logo 轉白 | 用 `assets/logo/white/*-white.svg` |

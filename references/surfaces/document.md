@@ -32,7 +32,7 @@ Notion / MD:  依平台預設，強調一致的 heading 層次
 標題 H3:  Inter + Noto Sans TC 700，16–18px
 內文:     Inter + Noto Sans TC 500，15–16px，line-height 1.8（比 web 更寬）
 程式碼:   等寬字型（Fira Code / Consolas）14px
-引用:     Inter + Noto Sans TC 500 italic，15px，帶左邊框
+引用:     Inter + Noto Sans TC 500 italic，15px，用縮排，不加側邊線
 ```
 
 ---
@@ -61,10 +61,11 @@ Code block:  bg-[#F7F9FC]
 
 ### Callout 框（重要提示）
 ```
-資訊（Info）:  bg-blue-50, border-l-4 border-[#060E9F], text-[#060E9F]
-警示（Note）:  bg-orange-50, border-l-4 border-[#FF5000], text-[#1A1A1A]（橘字在 orange-50 上只有 3.09:1）
-危險（Warn）:  bg-red-50, border-l-4 border-red-600, text-red-700（red-600 在 red-50 上只有 4.41:1）
-成功（Done）:  bg-green-50, border-l-4 border-green-700, text-green-700
+共通: rounded-xl p-4，文字左邊放 w-5 h-5 圖示，不加側邊色條
+資訊（Info）:  bg-blue-50, 圖示與文字 text-[#060E9F]
+警示（Note）:  bg-orange-50, 圖示 text-[#FF5000], 文字 text-[#1A1A1A]（橘字在 orange-50 上只有 3.09:1，只夠圖示用）
+危險（Warn）:  bg-red-50, 圖示與文字 text-red-700（red-600 在 red-50 上只有 4.41:1）
+成功（Done）:  bg-green-50, 圖示與文字 text-green-700
 ```
 
 ### 表格
@@ -83,7 +84,7 @@ padding: p-4
 
 ### 引用
 ```
-border-l-4 border-[#E5E7EB] pl-4 italic text-[#4B5563]
+pl-6 italic text-[#4B5563]（用縮排區分，不加側邊線）
 ```
 
 ---

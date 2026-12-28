@@ -23,7 +23,7 @@
 | `responsive-check.md` | 出稿前的四種寬度檢查 |
 | `existing-project.md` | 把品牌規範套到既有專案的流程 |
 | `attention-hierarchy.md` | 注意力上限（每個畫面重點最多 3 個）、資訊三層、照工作流排版，以及各 surface 的應用 |
-| `ui-restraint.md` | 少框少粗字、裝飾克制、圖示素材來源、引導提示不動既有元件、遮罩引導排版、間距圓角與選中狀態一致、照草稿製作 |
+| `ui-restraint.md` | 少框少粗字、裝飾克制、圖示素材來源、引導提示不動既有元件、遮罩引導排版、間距圓角與選中狀態一致、照草稿製作、避免 AI 味 |
 | `pre-ship-checklist.md` | 出稿檢查的共用項目（各品牌 skill 另有品牌專屬項目） |
 
 ## 維護規則

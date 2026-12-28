@@ -71,7 +71,7 @@ Hero       #000000    只在 Hero 區塊使用
 | 用途 | Class |
 |---|---|
 | 主標題 / Hero / CTA 按鈕 | `font-black` 900 |
-| 小標 / 標籤 / 導覽 | `font-bold` 700 |
+| 小標 / 標籤（導覽未選中 500、選中 600） | `font-bold` 700 |
 | 內文說明 | `font-medium` 500 |
 | 程式碼片段 | `font-mono` |
 

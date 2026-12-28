@@ -78,7 +78,7 @@ Primary: "Inter", "Noto Sans TC", system-ui, sans-serif
 ### Weight Hierarchy（字重階層）
 ```
 font-black (900) → 主標題、英雄標題、按鈕 CTA、卡片標題
-font-bold  (700) → 小標、標籤、導覽項目、說明標題
+font-bold  (700) → 小標、標籤、說明標題（導覽：未選中 500、選中 600）
 font-medium(500) → 內文說明
 font-mono        → AI prompt 程式碼片段（等寬字型）
 ```
@@ -181,7 +181,7 @@ Restricted:      bg-red-50 text-red-700 rounded-lg
 ### Info Block / Code Preview
 ```
 外框: bg-[#F7F9FC] border border-[#E5E7EB] rounded-2xl p-4
-程式碼區: bg-white border border-[#E5E7EB] rounded-xl p-3
+程式碼區: 直接放在外框內，不再加一層框或卡片
 文字: text-xs text-[#4B5563] font-mono leading-relaxed
 ```
 

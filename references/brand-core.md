@@ -34,7 +34,7 @@
 --text-placeholder: #6B7280   /* Input placeholder（#9CA3AF 只有 2.54:1，已停用） */
 
 /* Borders */
---border-default: #E5E7EB
+--border-default: #E5E7EB   /* 也用於導覽與篩選的選中底色 */
 --border-inner:   #F0F3F7   /* 元件內部分隔線 */
 
 /* Status */
@@ -83,7 +83,7 @@ font-family: "Inter", "Noto Sans TC", system-ui, sans-serif;
 | 用途 | Class | Weight |
 |---|---|---|
 | 主標題、Hero、按鈕 CTA、卡片標題 | `font-black` | 900 |
-| 小標、標籤、導覽項目、說明標題 | `font-bold` | 700 |
+| 小標、標籤、說明標題（導覽項目：未選中 500、選中 600，見 `components.md`） | `font-bold` | 700 |
 | 內文說明 | `font-medium` | 500 |
 | AI prompt / 程式碼片段 | `font-mono` | — |
 

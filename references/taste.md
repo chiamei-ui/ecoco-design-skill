@@ -31,7 +31,7 @@
 
 ✅ 可以用在：
 - 文字（標題中的關鍵詞、真正的超連結）、icon
-- 細的指示元素：active 項目左側 3px 色條、底線、focus ring
+- 細的指示元素：底線、focus ring（不用側邊色條）
 - 小面積元件：badge、單一顆次要按鈕、圖表主色線
 - 行銷頁裡「一個」有意設計的色塊 section（且內容要少）
 
@@ -50,8 +50,8 @@
 Icon rail:    同上；icon 色 text-[#6B7280]
 項目文字:     text-sm font-medium text-[#4B5563]
 Hover:        hover:bg-[#F0F3F7] hover:text-[#1A1A1A]
-Active:       bg-[#F0F3F7] + text-[#1A1A1A] font-semibold
-              + 左側 3px 藍色條（#060E9F；Education 系統用 #0076A9），icon 同色
+Active:       bg-[#E5E7EB] + text-[#1A1A1A] font-semibold
+              + icon 變 #060E9F（Education 系統用 #0076A9）；不加側邊色條
               橘色不用在導覽：橘色保留給全頁唯一的主 CTA
 ```
 
@@ -118,18 +118,23 @@ Logo:         白色版（見第 6 節）
 
 ## 7. 常見「AI 味」——看到就改
 
+通用項目（漸層、光暈、毛玻璃、卡片堆疊、emoji 圖示、假數據等）見 `references/shared/ui-restraint.md` 第 8 節，下表只列 ECOCO 專屬的。
+
 | ❌ AI 常見產出 | ✅ 改成 |
 |---|---|
-| 整條品牌藍側欄 + 實心藍色 active 項 | 白 / 淺灰側欄 + 淺底 active + 3px 色條 |
+| 整條品牌藍側欄 + 實心藍色 active 項 | 白 / 淺灰側欄 + 淺灰實心底 active + 加粗字，不加側邊色條 |
 | 列表每列標題都是藍色粗體 | 深灰黑 semibold，hover 才變化 |
 | 深色底上放白色方塊再放彩色 logo | 直接用白色 logo |
-| 紫藍漸層、玻璃擬態、霓虹光暈 | 純色、細線、柔和陰影 |
-| 三張一模一樣的 icon 卡片並排當首頁 | 依資訊重要性給不同大小 |
-| 每個標題前都加 emoji | 用 Lucide icon 或不加 |
 | 所有東西置中 | 後台一律靠左對齊，左緣對齊一條線 |
 | 每顆按鈕都有顏色 | 一個主按鈕，其他 ghost / 線框 |
 | 統計數字用彩色大字排滿 | 數字 `#1A1A1A`，只有異常值上色 |
-| 假數據、Lorem ipsum 中文亂碼 | 用貼近實際的範例資料 |
+
+**ECOCO 品牌規範優先的項目**（跟共用第 8 節不同，照品牌規範做，不算 AI 味）：
+
+- 主 CTA 的橘色陰影（`components.md` Primary CTA）
+- 滑出面板與彈窗背後遮罩的輕微模糊（`components.md` Sidebar / Panel）
+- 英文微標籤用大寫加寬字距（`brand-core.md`）；只用在表頭、欄名、分類標籤，不在每個標題上方加
+- 品牌識別用的橫向色線：行銷圖 8px 橫條（`surfaces/marketing.md`）、簡報內容頁頂部 4px 色條與封面小 badge 或線條（`surfaces/deck.md`）、文件封面副線條或小 badge（`surfaces/document.md`）、通知信 Header 細線（`surfaces/email.md`）。一頁最多一條，不可轉成側邊直條
 
 ---
 
@@ -150,9 +155,8 @@ Logo:         白色版（見第 6 節）
 改善前                                   改善後
 ─────────────────────────────────────    ─────────────────────────────────────
 Icon rail: 整條 #060E9F 實心藍           Icon rail: bg-white border-r，icon 灰色，
-                                           active icon 藍色 + bg-[#F0F3F7] 圓角底
-選單 active: 實心藍色大色塊 + 白字       選單 active: bg-[#F0F3F7] + 深色字
-                                           + 左側 3px 藍色條
+                                           active icon 藍色 + bg-[#E5E7EB] 圓角底
+選單 active: 實心藍色大色塊 + 白字       選單 active: bg-[#E5E7EB] + 深色加粗字
 工單標題: 全部藍色粗體                   工單標題: #1A1A1A semibold；
                                            hover 整列 bg-[#F7F9FC]
 右側統計: 藍色大數字 + 藍色連結清單      右側統計: #1A1A1A 數字，只有異常值上色；

@@ -141,11 +141,13 @@ Logo image + border-l-2 border-[#E5E7EB] pl-3 ml-3
 
 **Nav items:**
 ```
-text-sm font-bold text-[#6B7280]
+text-sm font-medium text-[#6B7280]
 hover:text-[#1A1A1A] hover:bg-[#F0F3F7] rounded-full px-3 py-1.5
 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2
-Active: text-[#1A1A1A] bg-[#F0F3F7]
+Active: text-[#1A1A1A] font-semibold bg-[#E5E7EB]
 ```
+
+**分類 / 篩選按鈕：** 樣式同 Nav items；選中用 `bg-[#E5E7EB] text-[#1A1A1A] font-semibold`，有圖示就變 `#060E9F`，不加側邊色條。
 
 ---
 
@@ -155,12 +157,10 @@ Active: text-[#1A1A1A] bg-[#F0F3F7]
 容器:     bg-white border-r border-[#E5E7EB]（或 bg-[#F7F9FC]）——不用品牌藍
 寬度:     w-60（含文字）| w-16（icon rail）
 項目:     flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[#4B5563]
-Hover:    hover:bg-[#F0F3F7] hover:text-[#1A1A1A]
+Hover:    hover:bg-[#F0F3F7] hover:text-[#1A1A1A]（比選中淺一階）
 游標焦點: cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#060E9F]
           （側欄項目貼齊容器邊緣，用 ring-inset 把焦點框畫在項目內側，不會被側欄裁掉）
-Active:   bg-[#F0F3F7] text-[#1A1A1A] font-semibold
-          + 左側 3px 色條（relative + before:absolute before:left-0 before:inset-y-1.5
-            before:w-[3px] before:rounded-full before:bg-[#060E9F]）
+Active:   bg-[#E5E7EB] text-[#1A1A1A] font-semibold，圖示變色；不加側邊色條
 Icon:     w-5 h-5 text-[#6B7280]；active 時 text-[#060E9F]
 （橘色不用在導覽，保留給全頁唯一主 CTA；Education 系統把藍換成 #0076A9）
 分組標題: text-xs font-medium text-[#6B7280] px-3 mt-6 mb-1
@@ -230,7 +230,7 @@ Meta:     text-xs text-[#6B7280]（時間、編號）
 
 ```
 外框: bg-[#F7F9FC] border border-[#E5E7EB] rounded-2xl p-4
-程式碼區: bg-white border border-[#E5E7EB] rounded-xl p-3
+程式碼區: 直接放在外框內，不再加一層框或卡片
 文字: text-xs text-[#4B5563] font-mono leading-relaxed
 ```
 
@@ -310,9 +310,10 @@ Spinner: w-5 h-5 border-2 border-[#E5E7EB] border-t-[#FF5000] rounded-full anima
 ```
 容器: fixed bottom-4 right-4 z-50
 卡片: bg-white rounded-xl border border-[#E5E7EB] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)] px-4 py-3
-  Success: border-l-4 border-l-green-700
-  Error:   border-l-4 border-l-red-600
-  Info:    border-l-4 border-l-[#060E9F]
+狀態: 標題左邊放 w-5 h-5 圖示表示，不加側邊色條
+  Success: CircleCheck text-green-700
+  Error:   CircleAlert text-red-600
+  Info:    Info text-[#060E9F]
 標題: text-sm font-bold text-[#1A1A1A]
 說明: text-xs font-medium text-[#4B5563]
 ```
