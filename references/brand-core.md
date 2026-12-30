@@ -56,31 +56,32 @@ ECOCO 的深藍只有品牌藍 `#060E9F`。部分已發布的夜景、節慶、�
 ### Font Stack
 
 ```css
-font-family: "Inter", "Noto Sans TC", system-ui, sans-serif;
+font-family: "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
 ```
 
-- 英文、數字用 **Inter**，中文用 **Noto Sans TC**（Inter 沒有中文字，瀏覽器會自動落到 Noto Sans TC），依公司設計規範
-- Inter 必須排在 Noto Sans TC 前面；反過來排，Noto Sans TC 會把英文數字也吃掉
-- `system-ui` 不加引號（它是關鍵字，加了引號會被當成字型名稱而失效）
+- 品牌字型是 **Noto Sans TC**，中文、英文、數字全部用它，**不用 Inter**，也不另外加英文字型（品牌決定，2026-12-30）。其他文件若還寫英文、數字用 Inter，以本檔為準
+- 名稱：網頁用 `Noto Sans TC`；桌面軟體與印刷的安裝版叫 `Noto Sans CJK TC`，是同一套字形
+- `sans-serif` 不加引號（它是關鍵字，加了引號會被當成字型名稱而失效）
+- 矩形內置中、多行與圖文間距：照 `references/shared/noto-glyph-spacing.md`
 - 繁體中文優先
-- 禁止 Arial / Helvetica 作為中文字型
+- 禁止 Arial / Helvetica（Email 的系統字型堆疊除外）
 - 等寬字型（程式碼）：`font-mono`（系統預設 mono stack）
 - Email 例外：信件軟體不載 web font，改用 `references/surfaces/email.md` 的系統字型堆疊
 
 ### 載入方式
 
-**HTML / 單檔頁面（Google Fonts，一個 `<link>` 同時載兩種字型）：**
+**HTML / 單檔頁面（Google Fonts）：**
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 ```
 
-**Next.js：** 用 `next/font/google` 的 `Inter` 與 `Noto_Sans_TC`，各自設 `variable`，再在 Tailwind `fontFamily.sans` 依「Inter → Noto Sans TC」順序引用。
+**Next.js：** 用 `next/font/google` 的 `Noto_Sans_TC`，設 `variable`，再在 Tailwind `fontFamily.sans` 引用。
 
 **Tailwind：** `fontFamily.sans` 設定見 `references/surfaces/web.md`「Tailwind Config」。
 
-**簡報 / 設計軟體：** 本機需安裝 Inter 與 Noto Sans TC 兩套字型；英文、數字設 Inter，中文設 Noto Sans TC。
+**簡報 / 設計軟體：** 本機安裝 Noto Sans CJK TC（或 Noto Sans TC），中文、英文、數字都設這一套。
 
 ### Weight Hierarchy（字重階層）
 
@@ -92,6 +93,8 @@ font-family: "Inter", "Noto Sans TC", system-ui, sans-serif;
 | 小標、標籤、說明標題（導覽項目：未選中 500、選中 600，見 `components.md`） | `font-bold` | 700 |
 | 內文說明 | `font-medium` | 500 |
 | AI prompt / 程式碼片段 | `font-mono` | — |
+
+桌面與印刷的對應：900 → Black、700 → Bold、500 → Medium、400 → Regular。安裝版沒有 600，網頁用 600 的地方在桌面改用 Bold。
 
 ### Size Scale
 

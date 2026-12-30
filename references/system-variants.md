@@ -64,7 +64,7 @@
 主要強調: #060E9F（主要指標、圖表主色）
 次要強調: #8EB9C9（輔助圖表、說明標籤）
 版型密度: 高密度（Dashboard 感）
-字體風格: 數字用 font-mono 或 font-black，字體偏小
+字體風格: 數字用 Noto Sans TC font-black，字體偏小
 識別元素: 藍色圖表、淺藍輔助說明，橘色只用於唯一警示/重要指標
 特殊規則: 橘色降頻使用，只在「需要立即行動」的數據上出現；
           「主色」指圖表與指標強調，版面骨架（側欄、header、卡片底）仍是中性色
@@ -164,7 +164,7 @@
 無論哪個系統，以下元素永遠一致：
 
 - 頁面背景：`#F7F9FC`（不是純白；消費者 App 用同樣的淺灰白）
-- 字型：`"Inter", "Noto Sans TC", system-ui, sans-serif`
+- 字型：`"Noto Sans TC", "Noto Sans CJK TC", sans-serif`
 - 按鈕形狀：CTA 永遠 `rounded-full`
 - 卡片：永遠 `rounded-xl / rounded-2xl`
 - Hero：永遠黑底 + 遮罩

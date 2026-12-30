@@ -27,12 +27,12 @@ Notion / MD:  依平台預設，強調一致的 heading 層次
 ## 字型規格
 
 ```
-標題 H1:  Inter + Noto Sans TC 900，28–36px，tracking-tight
-標題 H2:  Inter + Noto Sans TC 700，20–24px
-標題 H3:  Inter + Noto Sans TC 700，16–18px
-內文:     Inter + Noto Sans TC 500，15–16px，line-height 1.8（比 web 更寬）
+標題 H1:  Noto Sans TC 900，28–36px，tracking-tight
+標題 H2:  Noto Sans TC 700，20–24px
+標題 H3:  Noto Sans TC 700，16–18px
+內文:     Noto Sans TC 500，15–16px，line-height 1.8（比 web 更寬）
 程式碼:   等寬字型（Fira Code / Consolas）14px
-引用:     Inter + Noto Sans TC 500 italic，15px，用縮排，不加側邊線
+引用:     Noto Sans TC 500 italic，15px，用縮排，不加側邊線
 ```
 
 ---

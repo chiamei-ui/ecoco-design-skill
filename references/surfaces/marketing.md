@@ -1,7 +1,7 @@
 # ECOCO Surface: 行銷素材 / Marketing
 
 > 適用於：Social Post、Banner、KV（Key Visual）、LINE 圖文選單、EDM Header、Poster、OOH 廣告
-> 兩個品牌共用的做法（節慶姊妹版、教學圖、輪播、角色位置、照片不壓字、入口選版）見 `../shared/social-design.md`，本檔只寫 ECOCO 的。
+> 兩個品牌共用的做法（節慶姊妹版、教學圖、輪播、角色位置、照片不壓字、入口選版、主圖加字整組置中、字組層次）見 `../shared/social-design.md`，本檔只寫 ECOCO 的。
 > 網頁、後台、App 的用色限制（一個橘、不用漸層、藍不能大面積）**不適用本檔**。
 
 ---
@@ -67,18 +67,20 @@ A3 Landscape: 420×297mm，解析度 300dpi，CMYK
 
 ```
 主標（Headline）:
-  - 數位大圖: Inter + Noto Sans TC 900，40–80px
-  - 小圖 / banner: Inter + Noto Sans TC 900，20–32px
+  - 數位大圖: Noto Sans TC 900，40–80px
+  - 小圖 / banner: Noto Sans TC 900，20–32px
 
 副標（Subhead）:
-  - Inter + Noto Sans TC 700，16–24px
+  - Noto Sans TC 700，16–24px
 
 說明文字:
-  - Inter + Noto Sans TC 500，12–16px
+  - Noto Sans TC 500，12–16px
 
 品牌標語 / Tagline:
-  - Inter + Noto Sans TC 700 italic 或 uppercase tracking-wide
+  - Noto Sans TC 700 italic 或 uppercase tracking-wide
 ```
+
+中文、英文、數字同一套；設計軟體與印刷用安裝版 Noto Sans CJK TC。
 
 **行銷特別規則：**
 - 標題字可以更大、更緊湊（tracking-tighter），比 web 更大膽

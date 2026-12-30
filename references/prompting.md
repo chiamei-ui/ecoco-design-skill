@@ -57,7 +57,7 @@
 
 ```
 ✓ 頁面背景: #F7F9FC（web）或 #FFFFFF（document）
-✓ 字型: "Inter", "Noto Sans TC", system-ui, sans-serif（email 用 PingFang TC fallback）
+✓ 字型: "Noto Sans TC", "Noto Sans CJK TC", sans-serif（email 用 PingFang TC fallback）
 ✓ 主強調色: 依 system variant
 ✓ 邊框: #E5E7EB
 ✓ 主文字: #1A1A1A
@@ -102,7 +102,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 2. 這個 surface 和其他 ecoco 系統看起來不同嗎？（系統識別確認）
 3. 網頁、後台、App：主強調色是否只出現在一個主要行動上？
 4. 網頁、後台、App：有沒有任何漸層色？社群與行銷圖：漸層是否只用在里程碑、慶祝、活動主視覺、節慶形象圖？
-5. 字型堆疊是不是 Inter → Noto Sans TC？
+5. 中文、英文、數字是不是都用 Noto Sans TC？
 
 ---
 
@@ -132,7 +132,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 - 頁面背景: #F7F9FC
 - Header: sticky bg-white border-b border-[#E5E7EB] h-16
 - 主 CTA: bg-[#FF5000]（或依 variant）text-white text-xl rounded-full font-bold（橘底一律白字，不分字級）
-- 字型: "Inter", "Noto Sans TC", system-ui, sans-serif
+- 字型: "Noto Sans TC", "Noto Sans CJK TC", sans-serif
 - 禁止漸層色
 - 卡片: rounded-2xl bg-white border border-[#E5E7EB] shadow-sm
 ```
@@ -144,7 +144,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 - System variant: [選擇系統]
 - 需要的投影片類型: [Cover / Section / Content / Data / Quote / Closing]
 - 投影片數量: [N 張]
-- 字型: Inter + Noto Sans TC 900/700/500
+- 字型: Noto Sans CJK TC 900/700/500（中英數同一套）
 - 禁止漸層、繁複動畫
 ```
 
@@ -180,7 +180,7 @@ Header（sticky h-16）→ [Hero?] → Main Content → Footer
 | 網頁、後台、App 用了漸層背景 | 換成純色 |
 | 多個橘色 CTA | 其他按鈕改 Secondary（藍色）或 Ghost |
 | Hero 外的黑色背景 | 改用深色圖片 + 遮罩，或改用 `#1A1A1A` 深灰 |
-| 忘記 Inter / Noto Sans TC | 照 `references/brand-core.md`「載入方式」補 `<link>` 與 `font-family` |
+| 忘記載入 Noto Sans TC，或還在用 Inter | 照 `references/brand-core.md`「載入方式」補 `<link>` 與 `font-family` |
 | 橘底配深色字 | 橘底一律 `text-white`，不分字級 |
 | 文字用 `#9CA3AF` | 改 `#6B7280` |
 | 按鈕沒有焦點樣式 | 加 `focus-visible:ring-2 focus-visible:ring-[#060E9F] focus-visible:ring-offset-2` |

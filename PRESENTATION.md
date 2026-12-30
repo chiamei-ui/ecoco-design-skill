@@ -32,7 +32,7 @@
 1. **One Orange Rule** — 網頁、後台、App 每個畫面只有一個可點的元素用橘色 `#FF5000`；社群與行銷圖放寬
 2. **No Gradient Rule** — 網頁、後台、App 一律純色，禁止漸層；社群與行銷圖只有里程碑、慶祝、活動主視覺、節慶形象圖可用
 3. **System Identity Through Accent Pairing** — 不同系統用不同配色組合建立識別
-4. **Chinese Typography First** — 英文、數字用 Inter，中文用 Noto Sans TC
+4. **Chinese Typography First** — 中文、英文、數字都用 Noto Sans TC
 5. **Structural Depth, Not Decoration** — 層次感靠陰影與留白，不靠裝飾
 
 ---
@@ -67,7 +67,7 @@ Hero       #000000    只在 Hero 區塊使用
 
 ## 字型系統
 
-**Font:** `"Inter", "Noto Sans TC", system-ui, sans-serif` — 英文、數字用 Inter，中文用 Noto Sans TC，禁止 Arial / Helvetica
+**Font:** `"Noto Sans TC", "Noto Sans CJK TC", sans-serif` — 中文、英文、數字都用 Noto Sans TC，禁止 Inter / Arial / Helvetica
 
 | 用途 | Class |
 |---|---|
@@ -131,7 +131,7 @@ Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 | `rounded-full` 用在矩形容器 | `rounded-xl / rounded-2xl` |
 | 多個橘色 CTA 同頁 | 一個橘色，其他用藍色 / ghost |
 | Hero 以外的 `bg-black` | 深色圖片 + 35% 遮罩 |
-| `font-family: Arial` | `"Inter", "Noto Sans TC", system-ui, sans-serif` |
+| `font-family: Arial` | `"Noto Sans TC", "Noto Sans CJK TC", sans-serif` |
 
 ---
 
@@ -140,7 +140,7 @@ Panel         shadow-[0_10px_40px_-10px_rgba(0,0,0,0.12)]
 - [ ] 頁面背景是 `#F7F9FC`
 - [ ] 主按鈕只有一顆用 `#FF5000`（App 的功能圖示、分頁圖示不計）
 - [ ] 沒有任何 `bg-gradient-*`
-- [ ] 字型堆疊是 `"Inter", "Noto Sans TC", system-ui, sans-serif`
+- [ ] 字型堆疊是 `"Noto Sans TC", "Noto Sans CJK TC", sans-serif`
 - [ ] 沒有 Tailwind 預設 `blue-500` 或 `orange-500`
 - [ ] Hero 以外沒有全黑背景
 - [ ] CTA 按鈕是 `rounded-full`；容器、卡片是 `rounded-xl`

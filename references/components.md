@@ -9,7 +9,9 @@
 ### Primary CTA（橘色）
 ```
 bg-[#FF5000] text-white text-xl font-bold rounded-full
-px-6 py-3（標準）| py-3.5 px-4（full-width）
+inline-flex items-center justify-center
+h-[52px] px-6（標準）| h-14 px-4 w-full（full-width）
+文字包一層 <span>，加 [text-box:trim-both_cap_alphabetic]
 （平面，不加陰影）
 hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
 motion-reduce:transition-none motion-reduce:hover:translate-y-0
@@ -44,6 +46,10 @@ bg-green-700 cursor-default text-white rounded-full
 bg-red-600 hover:bg-red-700 text-white rounded-full
 ```
 白字 4.83:1（hover 6.47:1）。
+
+### 文字垂直置中（按鈕、標籤、色塊共用）
+
+用固定高度加垂直置中，文字包一層並加 `[text-box:trim-both_cap_alphabetic]`；12px 以下小標籤可不處理。本檔其他單行元件寫的 `py-*` 是沒裁切時的留白，加了 `text-box` 就改用同樣高度的固定高度。寫法與原因見 `references/shared/noto-glyph-spacing.md`。
 
 ### 焦點、游標、減少動態（所有按鈕共用）
 ```

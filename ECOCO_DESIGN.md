@@ -71,9 +71,9 @@ Status (info):       #060E9F (ecoco-blue)
 
 ### Font Family
 ```
-Primary: "Inter", "Noto Sans TC", system-ui, sans-serif
+Primary: "Noto Sans TC", "Noto Sans CJK TC", sans-serif
 ```
-英文、數字用 Inter，中文用 Noto Sans TC。載入方式見 `references/brand-core.md`。
+中文、英文、數字都用 Noto Sans TC（桌面與印刷的安裝版叫 Noto Sans CJK TC）。載入方式見 `references/brand-core.md`。
 
 ### Weight Hierarchy（字重階層）
 ```
@@ -256,8 +256,8 @@ Hero 遮罩層級：
 - **不要用 Tailwind 預設藍色 (blue-500/600)** — 永遠用 `#060E9F` (ecoco-blue)
 - **不要用 Tailwind 預設橘色 (orange-500)** — 永遠用 `#FF5000` (ecoco-orange)
 - **不要在 Hero 以外使用全黑背景**
-- **不要省略字型** — font-family 必須是 "Inter", "Noto Sans TC", system-ui, sans-serif
-- **不要用 Arial / Helvetica** 作為中文字型
+- **不要省略字型** — font-family 必須是 "Noto Sans TC", "Noto Sans CJK TC", sans-serif
+- **不要用 Inter / Arial / Helvetica**
 
 ### 設計守則
 - 按鈕 CTA 一律 `rounded-full`；容器、卡片、badge 用 `rounded-xl` 或 `rounded-lg`
@@ -291,7 +291,7 @@ xl:  1280px → 卡片 4 欄
 ### 快速啟動 Prompt
 ```
 請依照 ECOCO_DESIGN.md 建構 UI。
-背景色 #F7F9FC，主色 #FF5000（橘），次色 #060E9F（藍），字型 Inter + Noto Sans TC。
+背景色 #F7F9FC，主色 #FF5000（橘），次色 #060E9F（藍），字型 Noto Sans TC（中英數同一套）。
 標題 font-black，按鈕 rounded-full，卡片 rounded-2xl bg-white border border-[#E5E7EB]。
 ```
 
@@ -302,7 +302,7 @@ xl:  1280px → 卡片 4 欄
 - Header: sticky, bg-white, border-b border-[#E5E7EB], h-16
 - 主要 CTA 按鈕: bg-[#FF5000] text-white text-xl rounded-full font-bold
 - 次要 CTA 按鈕: bg-[#060E9F] text-white rounded-full font-bold
-- 所有文字: font-family "Inter", "Noto Sans TC", system-ui, sans-serif
+- 所有文字: font-family "Noto Sans TC", "Noto Sans CJK TC", sans-serif
 - 不要使用任何漸層色
 ```
 

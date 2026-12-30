@@ -45,8 +45,9 @@ ecoco 的核心色票不變，但不同系統用**不同的主視覺配色組合
 → 詳見 `references/system-variants.md`
 
 ### 4. Chinese Typography First
-字型堆疊一律 `"Inter", "Noto Sans TC", system-ui, sans-serif`：英文、數字用 **Inter**，中文由 **Noto Sans TC** 補上。標題 `font-black`，正文 `font-medium`。
-禁止 Arial / Helvetica 作為中文字型。載入方式見 `references/brand-core.md` 的 Font Stack。
+字型堆疊一律 `"Noto Sans TC", "Noto Sans CJK TC", sans-serif`：中文、英文、數字都用 **Noto Sans TC**（桌面與印刷的安裝版叫 **Noto Sans CJK TC**），不用 Inter 或其他英文字型。標題 `font-black`，正文 `font-medium`。
+禁止 Arial / Helvetica。載入方式見 `references/brand-core.md` 的 Font Stack。
+Noto 上方留白比下方大：矩形內置中、多行與圖文間距都照 `references/shared/noto-glyph-spacing.md` 處理。
 
 ### 5. Structural Depth, Not Decoration
 層次感用陰影、留白、色塊分隔建立，不用裝飾線條或多餘圖形（品牌橫線除外，見 `references/taste.md` 第 7 節）。
@@ -104,8 +105,9 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - `assets/catalog.md` → 需要使用 logo、圖形素材或 IP 角色時
 - `references/shared/attention-hierarchy.md` → **所有設計必讀**：每個畫面重點最多 3 個、資訊分三層、照使用者工作流排版（品牌無關，兩個品牌共用）
 - `references/shared/ui-restraint.md` → **所有設計必讀**：少框少粗字、裝飾克制、圖示素材來源、引導提示與遮罩排版、一致性、有草稿就照草稿、避免 AI 味（品牌無關，兩個品牌共用）
-- `references/shared/social-design.md` → **做社群圖、行銷圖、LINE 選單必讀**：節慶姊妹版、教學圖、輪播、角色位置、照片不壓字、功能型入口選簡約版（品牌無關，兩個品牌共用）
-- `references/shared/` → 品牌無關的共用細節（注意力與資訊分層、介面克制與一致性、對比門檻、鍵盤焦點、游標、減少動態、膠囊按鈕留白、四種寬度、既有專案流程、出稿共用檢查）。這個資料夾也被 `bianlijia-design`（台塑便利家）引用，**改它兩個品牌同時生效**，規則見 `references/shared/README.md`
+- `references/shared/noto-glyph-spacing.md` → **所有設計必讀**：Noto 上下留白不對稱，矩形內置中、多行與圖文間距怎麼量（品牌無關，兩個品牌共用）
+- `references/shared/social-design.md` → **做社群圖、行銷圖、LINE 選單、印刷物必讀**：節慶姊妹版、教學圖、輪播、角色位置、照片不壓字、功能型入口選簡約版、主圖加字整組置中、字組層次（品牌無關，兩個品牌共用）
+- `references/shared/` → 品牌無關的共用細節（注意力與資訊分層、介面克制與一致性、對比門檻、鍵盤焦點、游標、減少動態、膠囊按鈕留白、Noto 置中與間距、四種寬度、既有專案流程、出稿共用檢查）。這個資料夾也被 `bianlijia-design`（台塑便利家）引用，**改它兩個品牌同時生效**，規則見 `references/shared/README.md`
 
 ---
 
@@ -132,7 +134,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - [ ] 網頁類：頁面背景是 `#F7F9FC`（不是純白）
 - [ ] 網頁類：主按鈕只有一顆用 `#FF5000` 橘色（App 的功能圖示、分頁圖示不計）
 - [ ] 網頁類：沒有任何 `bg-gradient-*`
-- [ ] 字型堆疊是 `"Inter", "Noto Sans TC", system-ui, sans-serif`，兩種字型都有載入
+- [ ] 字型堆疊是 `"Noto Sans TC", "Noto Sans CJK TC", sans-serif`，網頁有載入 Noto Sans TC，沒有 Inter
 - [ ] 沒有使用 Tailwind 預設 `blue-500/600` 或 `orange-500`
 - [ ] 網頁類：Hero 以外沒有全黑背景
 - [ ] 按鈕是平面，沒有陰影
@@ -142,7 +144,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 - [ ] 黑、深灰、深藍底上的 logo 是 `assets/logo/duo/` 雙色版（無中文款或小尺寸用純白版）；橘底、深色照片是 `assets/logo/white/` 純白版；黃、米色底是彩色原版；沒有白色底板
 - [ ] **文字對比（ECOCO 色）**：橘底 `#FF5000` **一律白字，不分字級**（品牌決定，優先於共用檢查的對比門檻；白字 3.28:1 不因此擋下）；其他常用組合的實算值見 `references/brand-core.md`「Contrast」
 - [ ] **焦點色**：焦點框用 `#060E9F`（`focus-visible:ring-[#060E9F]`）；深色 / 藍 / 橘底上改白色 ring
-- [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、瞇眼與灰階測試、注意力與工作流、克制與一致性）
+- [ ] **共用項目**：逐項勾 `references/shared/pre-ship-checklist.md`（對比門檻、鍵盤焦點、四種寬度 375 / 768 / 1024 / 1440、游標、減少動態、Hover 回饋、膠囊按鈕留白、Noto 置中與間距、瞇眼與灰階測試、注意力與工作流、克制與一致性）
 
 ---
 
@@ -158,7 +160,7 @@ Cyan:       #0076A9   → 白 / 淺色背景上的連結（深色背景上不可
 | `rounded-full` 用在矩形容器 | `rounded-xl` / `rounded-2xl` |
 | 多個橘色 CTA 同頁 | 一個橘色，其他用藍色 / ghost |
 | Hero 以外的 `bg-black` | 用深色圖片 + 遮罩 |
-| `font-family: Arial` | `"Inter", "Noto Sans TC", system-ui, sans-serif` |
+| `font-family: Arial` | `"Noto Sans TC", "Noto Sans CJK TC", sans-serif` |
 | 兩種品牌色在同一元件競爭 | 每個元件只用一種主色 |
 | 整條 `bg-[#060E9F]` 側欄 / header | 白或 `#F7F9FC` 底 + 細邊框；要深色用 `#1A1A1A` |
 | 導覽 active 用實心藍色大色塊 | 淺灰實心底 + 深色加粗字 + 圖示變色，不加側邊色條 |

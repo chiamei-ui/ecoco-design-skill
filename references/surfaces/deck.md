@@ -43,21 +43,21 @@
 
 ## 字型規格
 
-> 「Inter + Noto Sans TC」= 英文、數字用 Inter，中文用 Noto Sans TC（兩套都要裝在簡報電腦上，見 `references/brand-core.md`「載入方式」）。
+> 中文、英文、數字都用 Noto Sans CJK TC（要裝在簡報電腦上，見 `references/brand-core.md`「載入方式」）。
 
 ```
-標題（Headline）: Inter + Noto Sans TC 900 Black
+標題（Headline）: Noto Sans CJK TC 900 Black
   - 主標: 60–80px
   - 節標: 40–52px
 
-副標（Subhead）: Inter + Noto Sans TC 700 Bold
+副標（Subhead）: Noto Sans CJK TC 700 Bold
   - 20–28px
 
-內文 Body: Inter + Noto Sans TC 500 Medium
+內文 Body: Noto Sans CJK TC 500 Medium
   - 18–22px（最小不低於 18px，投影可讀）
   - 行距 1.6
 
-數字 / 指標: Inter 900 Black，搭配 letter-spacing -1
+數字 / 指標: Noto Sans CJK TC 900 Black，搭配 letter-spacing -1
 ```
 
 ---
