@@ -108,7 +108,9 @@ Badge text:      text-[10px] / text-[13px] + font-bold
 **Primary CTA（橘色）**
 ```
 bg-[#FF5000] text-white text-xl font-bold rounded-full
-px-6 py-3 | py-3.5 px-4 (full-width)
+inline-flex items-center justify-center
+h-[52px] px-6（標準）| h-14 px-4 w-full（全寬）
+文字包一層 <span>，加 [text-box:trim-both_cap_alphabetic]
 （平面，不加陰影）
 hover:bg-[#E64800] hover:-translate-y-0.5 transition-all
 （橘底一律白字，不分字級；品牌決定，見 references/components.md）
