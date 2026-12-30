@@ -96,6 +96,8 @@ font-family: "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
 
 桌面與印刷的對應：900 → Black、700 → Bold、500 → Medium、400 → Regular。安裝版沒有 600，網頁用 600 的地方在桌面改用 Bold。
 
+**不用斜體。** 標語或引用要和內文區分時，用粗細（例如 Bold 對 Regular）或品牌色區分。Noto 沒有斜體字形，網頁只會把字硬傾斜，設計軟體選不到。社群活動標題整塊傾斜是版面造型，不算斜體，見 `surfaces/marketing.md`「貼紙字標題」。
+
 ### Size Scale
 
 ```

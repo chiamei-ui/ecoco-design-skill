@@ -77,10 +77,11 @@ A3 Landscape: 420×297mm，解析度 300dpi，CMYK
   - Noto Sans TC 500，12–16px
 
 品牌標語 / Tagline:
-  - Noto Sans TC 700 italic 或 uppercase tracking-wide
+  - Noto Sans TC 700，用粗細或品牌色和內文區分，不用斜體；英文可用 uppercase tracking-wide
 ```
 
 中文、英文、數字同一套；設計軟體與印刷用安裝版 Noto Sans CJK TC。
+不用斜體：Noto 沒有斜體字形，網頁只會把字硬傾斜，設計軟體選不到。
 
 **行銷特別規則：**
 - 標題字可以更大、更緊湊（tracking-tighter），比 web 更大膽
